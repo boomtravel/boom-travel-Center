@@ -1,0 +1,3774 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خزمەتگوزاریی گەشتیاری</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #87ceeb 100%);
+            min-height: 100vh;
+            direction: rtl;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            position: relative;
+            box-shadow: 0 0 30px rgba(0,0,0,0.2);
+        }
+
+        .header {
+            background: linear-gradient(rgba(102,126,234,0.8), rgba(118,75,162,0.8)), url('travel-header-1.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            animation: headerBackground 20s infinite;
+        }
+
+        @keyframes headerBackground {
+            0%, 25% { background-image: linear-gradient(rgba(102,126,234,0.8), rgba(118,75,162,0.8)), url('travel-header-1.jpg'); }
+            25%, 50% { background-image: linear-gradient(rgba(102,126,234,0.8), rgba(118,75,162,0.8)), url('travel-header-2.jpg'); }
+            50%, 75% { background-image: linear-gradient(rgba(102,126,234,0.8), rgba(118,75,162,0.8)), url('travel-header-3.jpg'); }
+            75%, 100% { background-image: linear-gradient(rgba(102,126,234,0.8), rgba(118,75,162,0.8)), url('travel-header-4.jpg'); }
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="travel" patternUnits="userSpaceOnUse" width="20" height="20"><circle cx="10" cy="10" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23travel)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+            position: relative;
+            z-index: 2;
+        }
+
+        .menu-btn, .back-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            z-index: 3;
+            backdrop-filter: blur(10px);
+        }
+
+        .menu-btn {
+            right: 15px;
+        }
+
+        .back-btn {
+            left: 15px;
+        }
+
+        .menu-btn:hover, .back-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .location-bar {
+            background: rgba(255,255,255,0.1);
+            padding: 10px;
+            margin: -10px -20px 10px -20px;
+            border-radius: 0 0 15px 15px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .location-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .datetime-bar {
+            background: rgba(255,255,255,0.1);
+            padding: 8px;
+            margin: 5px -20px 0 -20px;
+            text-align: center;
+            font-size: 11px;
+            color: rgba(255,255,255,0.8);
+            position: relative;
+            z-index: 2;
+        }
+
+        .content {
+            padding: 20px;
+            min-height: calc(100vh - 200px);
+        }
+
+        .welcome-screen {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, rgba(102,126,234,0.1) 0%, rgba(118,75,162,0.1) 100%);
+            border-radius: 20px;
+            margin: 20px 0;
+        }
+
+        .travel-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .welcome-screen h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        .welcome-screen p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s ease;
+            width: auto;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #2196F3, #1976D2);
+            box-shadow: 0 4px 15px rgba(33, 150, 243, 0.3);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #f44336, #d32f2f);
+            box-shadow: 0 4px 15px rgba(244, 67, 54, 0.3);
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 14px;
+            margin: 5px;
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #ff9800, #f57c00);
+            box-shadow: 0 4px 15px rgba(255, 152, 0, 0.3);
+        }
+
+        .btn-book {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+            padding: 8px 16px;
+            font-size: 12px;
+            margin: 5px 0;
+        }
+
+        .btn-booked {
+            background: linear-gradient(135deg, #f44336, #d32f2f);
+            box-shadow: 0 4px 15px rgba(244, 67, 54, 0.3);
+            padding: 8px 16px;
+            font-size: 12px;
+            margin: 5px 0;
+            cursor: not-allowed;
+        }
+
+        .btn-disabled {
+            background: linear-gradient(135deg, #999, #777);
+            box-shadow: 0 4px 15px rgba(153, 153, 153, 0.3);
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .btn-disabled:hover {
+            transform: none;
+            box-shadow: 0 4px 15px rgba(153, 153, 153, 0.3);
+        }
+
+        .form-container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin: 20px 0;
+            border: 1px solid rgba(102,126,234,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: rgba(102,126,234,0.02);
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 10px rgba(102,126,234,0.2);
+        }
+
+        .image-upload {
+            text-align: center;
+            padding: 20px;
+            border: 2px dashed #667eea;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            background: rgba(102,126,234,0.05);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .image-upload:hover {
+            border-color: #4CAF50;
+            background: rgba(76,175,80,0.05);
+        }
+
+        .profile-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 10px;
+            border: 3px solid #667eea;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,1) 100%);
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            backdrop-filter: blur(10px);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            border-color: #667eea;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .service-card .icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover .icon {
+            transform: scale(1.2);
+        }
+
+        .service-card h3 {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover h3 {
+            color: white;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .notification {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .notification-content {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 350px;
+            text-align: center;
+            margin: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .time-notification {
+            position: fixed;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #ff9800, #f57c00);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 25px;
+            font-size: 14px;
+            z-index: 999;
+            animation: slideDown 0.3s ease;
+            box-shadow: 0 8px 25px rgba(255,152,0,0.3);
+        }
+
+        @keyframes slideDown {
+            from { top: -50px; opacity: 0; }
+            to { top: 80px; opacity: 1; }
+        }
+
+        .activation-notification {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #f44336, #d32f2f);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 25px;
+            font-size: 14px;
+            z-index: 999;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(244,67,54,0.3);
+            animation: pulse 2s infinite;
+            max-width: 350px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.05); }
+        }
+
+        .user-list {
+            background: white;
+            border-radius: 15px;
+            margin-top: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .user-item {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .user-item:hover {
+            background: rgba(102,126,234,0.05);
+        }
+
+        .user-item:last-child {
+            border-bottom: none;
+        }
+
+        .status {
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .status.active {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            color: #155724;
+        }
+
+        .status.trial {
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            color: #856404;
+        }
+
+        .status.expired {
+            background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+            color: #721c24;
+        }
+
+        .status.needs_activation {
+            background: linear-gradient(135deg, #ff9800, #f57c00);
+            color: white;
+        }
+
+        .post-item {
+            background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,1) 100%);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            border-right: 5px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .post-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .post-item h4 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .post-item p {
+            color: #666;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .post-item .post-meta {
+            color: #999;
+            font-size: 12px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .media-preview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .media-item {
+            position: relative;
+            max-width: 100px;
+            max-height: 100px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid #667eea;
+        }
+
+        .media-item img, .media-item video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .remove-media {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(255,0,0,0.8);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .user-panel {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 20px;
+            margin: 20px 0;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(102,126,234,0.3);
+        }
+
+        .trial-info {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            padding: 15px;
+            border-radius: 15px;
+            margin: 15px 0;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .menu-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .menu-content {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 300px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            animation: slideIn 0.5s ease;
+        }
+
+        .menu-item {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .menu-item:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        .submenu {
+            margin-left: 20px;
+            margin-top: 10px;
+            border-left: 2px solid rgba(255,255,255,0.3);
+            padding-left: 15px;
+        }
+
+        .submenu-item {
+            font-size: 14px;
+            padding: 8px 15px;
+            margin: 5px 0;
+        }
+
+        .theme-check {
+            float: right;
+            color: #4CAF50;
+            font-weight: bold;
+        }
+
+        /* Dark theme styles */
+        body.dark-theme {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: #ecf0f1;
+        }
+
+        body.dark-theme .form-container {
+            background: rgba(52, 73, 94, 0.9);
+            border: 1px solid #34495e;
+        }
+
+        body.dark-theme .btn {
+            background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+            color: #ecf0f1;
+        }
+
+        body.dark-theme .btn:hover {
+            background: linear-gradient(135deg, #3d566e 0%, #34495e 100%);
+        }
+
+        body.dark-theme .header {
+            background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(52, 73, 94, 0.9)), url('travel-header-1.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            animation: headerBackgroundDark 20s infinite;
+        }
+
+        @keyframes headerBackgroundDark {
+            0%, 25% { background-image: linear-gradient(rgba(44, 62, 80, 0.9), rgba(52, 73, 94, 0.9)), url('travel-header-1.jpg'); }
+            25%, 50% { background-image: linear-gradient(rgba(44, 62, 80, 0.9), rgba(52, 73, 94, 0.9)), url('travel-header-2.jpg'); }
+            50%, 75% { background-image: linear-gradient(rgba(44, 62, 80, 0.9), rgba(52, 73, 94, 0.9)), url('travel-header-3.jpg'); }
+            75%, 100% { background-image: linear-gradient(rgba(44, 62, 80, 0.9), rgba(52, 73, 94, 0.9)), url('travel-header-4.jpg'); }
+        }
+
+        body.dark-theme input, body.dark-theme select, body.dark-theme textarea {
+            background: rgba(52, 73, 94, 0.8);
+            color: #ecf0f1;
+            border: 1px solid #34495e;
+        }
+
+        body.dark-theme .service-card {
+            background: rgba(52, 73, 94, 0.8);
+            border: 1px solid #34495e;
+        }
+
+        body.dark-theme .user-list {
+            background: rgba(52, 73, 94, 0.9);
+        }
+
+        body.dark-theme .user-item {
+            border-bottom: 1px solid #34495e;
+        }
+
+        body.dark-theme .user-item:hover {
+            background: rgba(44, 62, 80, 0.5);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,1) 100%);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .emergency-contacts {
+            background: white;
+            border-radius: 15px;
+            margin: 20px 0;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .emergency-item {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .emergency-item:last-child {
+            border-bottom: none;
+        }
+
+        .emergency-name {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .emergency-number {
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .payment-methods {
+            background: white;
+            border-radius: 15px;
+            margin: 20px 0;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .payment-method {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            margin: 10px 0;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .payment-method:hover {
+            border-color: #667eea;
+            background: rgba(102,126,234,0.05);
+        }
+
+        .payment-method.selected {
+            border-color: #4CAF50;
+            background: rgba(76,175,80,0.1);
+        }
+
+        .activation-codes-list {
+            background: white;
+            border-radius: 15px;
+            margin: 20px 0;
+            max-height: 300px;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .activation-code-item {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .activation-code-item:last-child {
+            border-bottom: none;
+        }
+
+        .code-text {
+            font-family: monospace;
+            font-weight: bold;
+            color: #667eea;
+            background: rgba(102,126,234,0.1);
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+
+        .code-status {
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .code-status.available {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .code-status.used {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .terms-notification {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            backdrop-filter: blur(10px);
+        }
+
+        .terms-content {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            margin: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            animation: slideIn 0.5s ease;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .terms-text {
+            text-align: right;
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(102,126,234,0.05);
+            border-radius: 15px;
+            border-right: 4px solid #667eea;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .terms-checkbox {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px 0;
+            gap: 10px;
+        }
+
+        .terms-checkbox input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #667eea;
+        }
+
+        .terms-checkbox label {
+            color: #333;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Enhanced Calculator Styles */
+        .calculator-container {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 30px;
+            border-radius: 25px;
+            margin: 20px 0;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(102,126,234,0.3);
+            color: white;
+        }
+
+        .calculator-display {
+            width: 100%;
+            height: 80px;
+            font-size: 28px;
+            text-align: left;
+            padding: 15px;
+            border: none;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            background: rgba(255,255,255,0.95);
+            color: #333;
+            font-weight: bold;
+            box-shadow: inset 0 4px 10px rgba(0,0,0,0.1);
+            direction: ltr;
+        }
+
+        .calculator-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .calc-btn {
+            height: 60px;
+            border: none;
+            border-radius: 15px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .calc-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            background: rgba(255,255,255,0.3);
+        }
+
+        .calc-btn:active {
+            transform: translateY(0);
+        }
+
+        .calc-btn.operator {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+            color: white;
+        }
+
+        .calc-btn.operator:hover {
+            background: linear-gradient(135deg, #ff5252, #e53935);
+        }
+
+        .calc-btn.equals {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+        }
+
+        .calc-btn.equals:hover {
+            background: linear-gradient(135deg, #45a049, #3d8b40);
+        }
+
+        .calc-btn.clear {
+            background: linear-gradient(135deg, #ff9800, #f57c00);
+            color: white;
+        }
+
+        .calc-btn.clear:hover {
+            background: linear-gradient(135deg, #f57c00, #ef6c00);
+        }
+
+        .terms-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <button class="back-btn hidden" onclick="goBack()">🔙</button>
+            <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+            <h1 id="headerTitle">🌟 خزمەتگوزاریی گەشتیاری</h1>
+            <p id="headerSubtitle">پلەتفۆرمی یەکگرتووی خزمەتگوزاریەکان</p>
+
+            <div class="location-bar">
+                <div class="location-info">
+                    <span>📍 <span id="locationText">سلێمانی، کوردستان</span></span>
+                </div>
+            </div>
+
+            <div class="datetime-bar">
+                <span id="currentDateTime"></span>
+            </div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content">
+            <!-- Terms and Conditions Notification -->
+            <div id="termsNotification" class="terms-notification">
+                <div class="terms-content">
+                    <h2 style="color: #667eea; margin-bottom: 20px;">📋 مەرج و ڕێنماییەکان</h2>
+
+                    <div class="terms-text">
+                        <h3>مەرجەکانی بەکارهێنان:</h3>
+                        <p>• بە بەکارهێنانی ئەم بەرنامەیە، تۆ ڕازیت بە هەموو مەرج و ڕێنماییەکان</p>
+                        <p>• پێویستە زانیاری ڕاست و دروست دابین بکەیت</p>
+                        <p>• بەکارهێنانی نادروست یان ناقانونی قەدەغەیە</p>
+                        <p>• ئێمە مافی گۆڕینی مەرجەکانمان هەیە</p>
+                        <p>• هەموو زانیاریەکانت بە شێوەیەکی پارێزراو هەڵدەگیرێت</p>
+
+                        <h3>ڕێنماییەکانی بەکارهێنان:</h3>
+                        <p>• پێش تۆمارکردن، پێویستە ئەکاونتەکەت چالاک بکەیت</p>
+                        <p>• بۆ چالاککردن پەیوەندی بکە بە: 009647701509411</p>
+                        <p>• دەتوانیت بۆ ماوەی ١ کاتژمێر بەبێ چالاککردن بەکاری بهێنیت</p>
+                        <p>• بۆ پارەدان دەتوانیت بەکاری بهێنیت: FIB، SuperQi، ئاسیاسێڵ، کۆڕەک</p>
+                    </div>
+
+                    <div class="terms-checkbox">
+                        <input type="checkbox" id="termsAccepted">
+                        <label for="termsAccepted">ڕازیم بە مەرج و ڕێنماییەکان</label>
+                    </div>
+
+                    <div class="terms-buttons">
+                        <button class="btn" id="acceptTermsBtn" onclick="acceptTerms()" disabled>پەسەندکردن و بەردەوامبوون</button>
+                        <button class="btn btn-danger" onclick="rejectTerms()">ڕەتکردنەوە</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Welcome Screen -->
+            <div id="welcomeScreen" class="hidden">
+                <div class="welcome-screen">
+                     <div class="travel-icon">️✈️</div>
+                    <h2>بەخێربێیت بۆ خزمەتگوزاریی گەشتیاری</h2>
+                    <p>پلەتفۆرمێکی تەواو بۆ هەموو جۆرە خزمەتگوزاریەکانی گەشتیاری و گوزاری ژیان لە کوردستان</p>
+
+                    <button class="btn" onclick="showScreen('loginScreen')">💼 چوونە ژوورەوە</button>
+                    <button class="btn btn-secondary" onclick="showScreen('registerScreen')">👤 تۆمارکردن</button>
+                </div>
+            </div>
+
+            <!-- Login Screen -->
+            <div id="loginScreen" class="hidden">
+                <div class="form-container">
+                    <h2 style="text-align: center; color: #667eea; margin-bottom: 30px;">💼 چوونە ژوورەوە</h2>
+
+                    <form onsubmit="login(event)">
+                        <div class="form-group">
+                            <label>📱 ناوی بەکارهێنەر:</label>
+                            <input type="text" id="loginUsername" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>🔐 تێپەڕەوشە:</label>
+                            <div style="position: relative;">
+                                <input type="password" id="loginPassword" required>
+                                <button type="button" onclick="togglePasswordVisibility('loginPassword')" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; font-size: 18px;">👁️</button>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn" style="width: 100%;">چوونە ژوورەوە</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Register Screen -->
+            <div id="registerScreen" class="hidden">
+                <div class="form-container">
+                    <h2 style="text-align: center; color: #667eea; margin-bottom: 30px;">👤 تۆمارکردنی ئەکاونتی نوێ</h2>
+
+                    <form id="registerForm" onsubmit="register(event)">
+                        <div class="form-group">
+                            <label>👤 ناوی تەواو:</label>
+                            <input type="text" id="registerFullName" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>📱 ژمارەی مۆبایل:</label>
+                            <input type="tel" id="registerPhone" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>📧 ئیمەیڵ:</label>
+                            <input type="email" id="registerEmail" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>🎂 تەمەن:</label>
+                            <input type="number" id="registerAge" min="18" max="100" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>👤 ڕەگەز:</label>
+                            <select id="registerGender" required>
+                                <option value="">هەڵبژێرە...</option>
+                                <option value="male">نێر</option>
+                                <option value="female">مێ</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>📱 ناوی بەکارهێنەر:</label>
+                            <input type="text" id="registerUsername" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>🔐 تێپەڕەوشە:</label>
+                            <div style="position: relative;">
+                                <input type="password" id="registerPassword" required>
+                                <button type="button" onclick="togglePasswordVisibility('registerPassword')" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; font-size: 18px;">👁️</button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>🏢 جۆری خزمەتگوزاری:</label>
+                            <select id="registerServiceType" required>
+                                <option value="">هەڵبژێرە...</option>
+                                <option value="hotels">🏨 هوتێل و نیشتەجێبوون</option>
+                                <option value="restaurants">🍽️ چێشتخانە و خواردن</option>
+                                <option value="transport">🚗 گواستنەوە</option>
+                                <option value="tours">🗺️ گەشتیاری</option>
+                                <option value="entertainment">🎭 کاتی خۆش</option>
+                                <option value="shopping">🛍️ بازاڕ و کڕین</option>
+                                <option value="services">🔧 خزمەتگوزاریەکان</option>
+                                <option value="medical">⚕️ پزیشکی</option>
+                                <option value="currency_exchange">💱 گۆڕینەوەی دراو</option>
+                                <option value="clinic_hospital">🏥 نۆڕێنگە و نەخۆشخانە</option>
+                                <option value="tourist">🧳 گەشتیار</option>
+                            </select>
+                        </div>
+
+                        <div class="image-upload" onclick="document.getElementById('profileImageUpload').click()">
+                            <p>📷 وێنەی پرۆفایل دابنێ</p>
+                            <input type="file" id="profileImageUpload" accept="image/*" style="display: none;" onchange="previewProfileImage(event)">
+                        </div>
+                        <div id="profileImagePreview"></div>
+
+                        <button type="submit" class="btn" style="width: 100%;">تۆمارکردن</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Main Dashboard -->
+            <div id="dashboardScreen" class="hidden">
+                <div class="user-panel">
+                    <h2 id="userWelcome"></h2>
+                    <div id="userStatus"></div>
+                </div>
+
+                <div class="services-grid">
+                    <div class="service-card" onclick="showServiceScreen('hotels')">
+                        <div class="icon">🏨</div>
+                        <h3>هوتێل و نیشتەجێبوون</h3>
+                    </div>
+
+                    <div class="service-card" onclick="showServiceScreen('restaurants')">
+                        <div class="icon">🍽️</div>
+                        <h3>چێشتخانە و خواردن</h3>
+                    </div>
+
+                    <div class="service-card" onclick="showServiceScreen('transport')">
+                        <div class="icon">🚗</div>
+                        <h3>گواستنەوە</h3>
+                    </div>
+
+                    <div class="service-card" onclick="showServiceScreen('tours')">
+                        <div class="icon">🗺️</div>
+                        <h3>گەشتیاری</h3>
+                    </div>
+
+                    <div class="service-card" onclick="showServiceScreen('entertainment')">
+                        <div class="icon">🎭</div>
+                        <h3>کاتی خۆش</h3>
+                    </div>
+
+                    <div class="service-card" onclick="showServiceScreen('shopping')">
+                        <div class="icon">🛍️</div>
+                        <h3>بازاڕ و کڕین</h3>
+                    </div>
+
+                    <div class="service-card" onclick="showServiceScreen('services')">
+                        <div class="icon">🔧</div>
+                        <h3>خزمەتگوزاریەکان</h3>
+                    </div>
+
+                    <div class="service-card" onclick="showServiceScreen('medical')">
+                        <div class="icon">⚕️</div>
+                        <h3>پزیشکی</h3>
+                    </div>
+
+                    <div class="service-card" onclick="showServiceScreen('currency_exchange')">
+                        <div class="icon">💱</div>
+                        <h3>گۆڕینەوەی دراو</h3>
+                    </div>
+
+                    <div class="service-card" onclick="showServiceScreen('clinic_hospital')">
+                        <div class="icon">🏥</div>
+                        <h3>نۆڕێنگە و نەخۆشخانە</h3>
+                    </div>
+
+                    <div class="service-card" onclick="showScreen('allServicesScreen')">
+                        <div class="icon">📋</div>
+                        <h3>هەموو خزمەتگوزاریەکان</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- All Services Screen -->
+            <div id="allServicesScreen" class="hidden">
+                <div class="form-container">
+                    <h3 style="text-align: center; color: #667eea;">📋 هەموو خزمەتگوزاریەکان</h3>
+
+                    <button class="btn btn-warning" onclick="showScreen('emergencyScreen')" style="width: 100%; margin-bottom: 20px;">
+                        🚨 بارى لەناکاو (ئیمرجنسى)
+                    </button>
+
+                    <button class="btn btn-secondary" onclick="openGPS()" style="width: 100%; margin-bottom: 20px;">
+                        📍 GPS و نەخشە
+                    </button>
+                </div>
+
+                <div id="allServicesPosts"></div>
+            </div>
+
+            <!-- Emergency Screen -->
+            <div id="emergencyScreen" class="hidden">
+                <div class="form-container">
+                    <h3 style="text-align: center; color: #f44336;">🚨 بارى لەناکاو (ئیمرجنسى)</h3>
+                    <p style="text-align: center; color: #666; margin-bottom: 20px;">ژمارەى پەیوەندى هەموو لایەنەگرنگەکان</p>
+                </div>
+
+                <div class="emergency-contacts">
+                    <div class="emergency-item">
+                        <span class="emergency-name">🚑 فریاکەوتنی تەندروستی</span>
+                        <span class="emergency-number">115</span>
+                    </div>
+                    <div class="emergency-item">
+                        <span class="emergency-name">🚓 پۆلیس</span>
+                        <span class="emergency-number">104</span>
+                    </div>
+                    <div class="emergency-item">
+                        <span class="emergency-name">🚒 ئاگرکوژێنەوە</span>
+                        <span class="emergency-number">118</span>
+                    </div>
+                    <div class="emergency-item">
+                        <span class="emergency-name">🏥 نەخۆشخانەی فریاکەوتن</span>
+                        <span class="emergency-number">07701509411</span>
+                    </div>
+                    <div class="emergency-item">
+                        <span class="emergency-name">🚗 ڕێگری لە ڕێگا</span>
+                        <span class="emergency-number">07701509411</span>
+                    </div>
+                    <div class="emergency-item">
+                        <span class="emergency-name">⚡ کارەبا</span>
+                        <span class="emergency-number">188</span>
+                    </div>
+                    <div class="emergency-item">
+                        <span class="emergency-name">💧 ئاو</span>
+                        <span class="emergency-number">189</span>
+                    </div>
+                    <div class="emergency-item">
+                        <span class="emergency-name">📞 پشتگیری تەکنیکی</span>
+                        <span class="emergency-number">009647701509411</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service Screens Template -->
+            <div id="serviceScreen" class="hidden">
+                <div id="serviceForm" class="form-container">
+                    <h3 id="serviceTitle" style="text-align: center; color: #667eea;"></h3>
+
+                    <form id="postForm" onsubmit="publishPost(event)">
+                        <div class="form-group">
+                            <label>📋 ناونیشان:</label>
+                            <input type="text" id="postTitle" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>📝 وردەکاری:</label>
+                            <textarea id="postDescription" rows="3" required></textarea>
+                        </div>
+
+                        <div class="form-group" id="priceGroup">
+                            <label>💰 نرخ (دینار):</label>
+                            <input type="number" id="postPrice" required>
+                        </div>
+
+                        <div class="form-group" id="capacityGroup">
+                            <label>👥 ظرفیت:</label>
+                            <input type="number" id="postCapacity" min="1">
+                        </div>
+
+                        <div class="form-group">
+                            <label>📱 پەیوەندی:</label>
+                            <input type="tel" id="postContact" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>📧 ئیمەیڵ:</label>
+                            <input type="email" id="postEmail" required>
+                        </div>
+
+                        <div class="form-group" id="requirementsGroup">
+                            <label>📋 پێویستی:</label>
+                            <textarea id="postRequirements" rows="2"></textarea>
+                        </div>
+
+                        <div class="image-upload" onclick="document.getElementById('serviceMediaUpload').click()">
+                            <p>📷 وێنە یان ڤیدیۆ زیاد بکە</p>
+                            <input type="file" id="serviceMediaUpload" accept="image/*,video/*" multiple style="display: none;" onchange="previewMedia(event, 'serviceMediaPreview')">
+                        </div>
+                        <div id="serviceMediaPreview" class="media-preview"></div>
+
+                        <button type="submit" class="btn" style="width: 100%;">بڵاوکردنەوە</button>
+                    </form>
+                </div>
+
+                <div id="servicePosts"></div>
+            </div>
+
+            <!-- Super Admin Dashboard -->
+            <div id="superAdminScreen" class="hidden">
+                <div class="user-panel">
+                    <h2>🔧 پانێڵی سوپەر ئەدمین</h2>
+                    <p>بەڕێوەبردنی سیستەم و بەکارهێنەران</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalUsers">0</div>
+                        <div class="stat-label">کۆی بەکارهێنەران</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="activeUsers">0</div>
+                        <div class="stat-label">بەکارهێنەری چالاک</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalCodes">0</div>
+                        <div class="stat-label">کۆی کۆدی چالاککردن</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="usedCodes">0</div>
+                        <div class="stat-label">کۆی کۆدی بەکارهاتوو</div>
+                    </div>
+                </div>
+
+                <div class="services-grid">
+                    <div class="service-card" onclick="showScreen('statisticsScreen')">
+                        <div class="icon">📊</div>
+                        <h3>ئامار</h3>
+                    </div>
+
+                    <div class="service-card" onclick="showScreen('revenueScreen')">
+                        <div class="icon">💰</div>
+                        <h3>کۆی داهات</h3>
+                    </div>
+
+                    <div class="service-card" onclick="showScreen('activationCodesScreen')">
+                        <div class="icon">🔑</div>
+                        <h3>کۆدی چالاککردن</h3>
+                    </div>
+
+                    <div class="service-card" onclick="showScreen('usersManagementScreen')">
+                        <div class="icon">👥</div>
+                        <h3>بەکارهێنەران</h3>
+                    </div>
+
+                    <div class="service-card" onclick="showScreen('superAdminPostScreen')">
+                        <div class="icon">📝</div>
+                        <h3>پۆستکردن</h3>
+                    </div>
+
+                    <div class="service-card" onclick="showScreen('postsManagementScreen')">
+                        <div class="icon">🛠️</div>
+                        <h3>بەڕێوەبردنی خزمەتگوزاریەکان</h3>
+                    </div>
+
+                    <div class="service-card" onclick="showScreen('contactSupportScreen')">
+                        <div class="icon">📞</div>
+                        <h3>پەیوەندی و پشتگیری</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistics Screen -->
+            <div id="statisticsScreen" class="hidden">
+                <div class="user-panel">
+                    <h2>📊 ئاماری بەکارهێنەران</h2>
+                    <p>ئاماری تەواو بە پێی ڕەگەز، تەمەن و جۆری بەکارهێنەر</p>
+                </div>
+
+                <!-- Gender Statistics -->
+                <div class="form-container">
+                    <h3 style="text-align: center; color: #667eea; margin-bottom: 20px;">👫 ئاماری ڕەگەز</h3>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number" id="maleUsers">0</div>
+                            <div class="stat-label">نێر</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="femaleUsers">0</div>
+                            <div class="stat-label">مێ</div>
+                        </div>
+                    </div>
+
+                    <div id="genderChart" style="width: 100%; height: 200px; background: rgba(102,126,234,0.1); border-radius: 15px; margin: 20px 0; display: flex; align-items: center; justify-content: center; color: #667eea; font-weight: bold;">
+                        چارتی ڕەگەز
+                    </div>
+                </div>
+
+                <!-- Age Statistics -->
+                <div class="form-container">
+                    <h3 style="text-align: center; color: #667eea; margin-bottom: 20px;">🎂 ئاماری تەمەن</h3>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number" id="age18to25">0</div>
+                            <div class="stat-label">١٨-٢٥ ساڵ</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="age26to36">0</div>
+                            <div class="stat-label">٢٦-٣٦ ساڵ</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="age37to50">0</div>
+                            <div class="stat-label">٣٧-٥٠ ساڵ</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="age51plus">0</div>
+                            <div class="stat-label">٥١+ ساڵ</div>
+                        </div>
+                    </div>
+
+                    <div id="ageChart" style="width: 100%; height: 200px; background: rgba(102,126,234,0.1); border-radius: 15px; margin: 20px 0; display: flex; align-items: center; justify-content: center; color: #667eea; font-weight: bold;">
+                        چارتی تەمەن
+                    </div>
+                </div>
+
+                <!-- User Type Statistics -->
+                <div class="form-container">
+                    <h3 style="text-align: center; color: #667eea; margin-bottom: 20px;">🏢 ئاماری جۆری بەکارهێنەر</h3>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number" id="hotelUsers">0</div>
+                            <div class="stat-label">هوتێل</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="restaurantUsers">0</div>
+                            <div class="stat-label">چێشتخانە</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="transportUsers">0</div>
+                            <div class="stat-label">گواستنەوە</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="touristUsers">0</div>
+                            <div class="stat-label">گەشتیار</div>
+                        </div>
+                    </div>
+
+                    <div id="userTypeChart" style="width: 100%; height: 200px; background: rgba(102,126,234,0.1); border-radius: 15px; margin: 20px 0; display: flex; align-items: center; justify-content: center; color: #667eea; font-weight: bold;">
+                        چارتی جۆری بەکارهێنەر
+                    </div>
+                </div>
+            </div>
+
+            <!-- Revenue Screen -->
+            <div id="revenueScreen" class="hidden">
+                <div class="user-panel">
+                    <h2>💰 کۆی داهات</h2>
+                    <p>داهاتی کۆکراوە لە تۆمارکردن و چالاککردنی بەکارهێنەران</p>
+                </div>
+
+                <!-- Revenue Summary -->
+                <div class="form-container">
+                    <h3 style="text-align: center; color: #667eea; margin-bottom: 20px;">💵 کورتەی داهات</h3>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number" id="totalRevenue" style="color: #4CAF50;">0</div>
+                            <div class="stat-label">کۆی گشتی (دینار)</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="registrationRevenue" style="color: #2196F3;">0</div>
+                            <div class="stat-label">لە تۆمارکردن</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="activationRevenue" style="color: #FF9800;">0</div>
+                            <div class="stat-label">لە چالاککردن</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="monthlyRevenue" style="color: #9C27B0;">0</div>
+                            <div class="stat-label">ئەم مانگە</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Methods Revenue -->
+                <div class="form-container">
+                    <h3 style="text-align: center; color: #667eea; margin-bottom: 20px;">💳 داهات بەپێی شێوازی پارەدان</h3>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number" id="fibRevenue">0</div>
+                            <div class="stat-label">FIB Bank</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="superqiRevenue">0</div>
+                            <div class="stat-label">SuperQi</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="asiacellRevenue">0</div>
+                            <div class="stat-label">ئاسیاسێڵ</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="korekRevenue">0</div>
+                            <div class="stat-label">کۆڕەک تیلیکۆم</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Transactions -->
+                <div class="form-container">
+                    <h3 style="text-align: center; color: #667eea; margin-bottom: 20px;">📋 دوایین مامەڵەکان</h3>
+
+                    <div id="recentTransactions" class="user-list">
+                        <!-- Transactions will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activation Codes Management -->
+            <div id="activationCodesScreen" class="hidden">
+                <div class="form-container">
+                    <h3 style="text-align: center; color: #667eea;">🔑 بەڕێوەبردنی کۆدی چالاککردن</h3>
+
+                    <button class="btn" onclick="generateActivationCodes()" style="width: 100%; margin-bottom: 20px;">
+                        ➕ دروستکردنی ٥٠ کۆدی نوێ
+                    </button>
+                </div>
+
+                <div id="activationCodesList" class="activation-codes-list"></div>
+            </div>
+
+            <!-- Users Management -->
+            <div id="usersManagementScreen" class="hidden">
+                <div class="form-container">
+                    <h3 style="text-align: center; color: #667eea;">👥 بەڕێوەبردنی بەکارهێنەران</h3>
+
+                    <!-- Activation Code Request Section -->
+                    <div style="background: rgba(255,193,7,0.1); border: 2px solid #ffc107; border-radius: 15px; padding: 20px; margin-bottom: 20px;">
+                        <h4 style="color: #ffc107; text-align: center; margin-bottom: 15px;">🔑 داواکردنی کۆدی چالاککردن</h4>
+
+                        <div style="margin-bottom: 15px;">
+                            <label style="display: block; margin-bottom: 5px; font-weight: bold;">کۆدی چالاککردن:</label>
+                            <input type="text" id="activationCodeInput" placeholder="کۆدی چالاککردن بنووسە" style="width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #ddd;">
+                        </div>
+
+                        <button class="btn btn-warning" onclick="requestActivationCode()" style="width: 100%; margin-bottom: 15px;">
+                            📞 داواکردنی کۆدی چالاککردن
+                        </button>
+
+                        <div style="text-align: center; margin-bottom: 15px;">
+                            <strong>یان پارە بنێرە بۆ چالاککردن:</strong>
+                        </div>
+
+                        <!-- Payment Buttons -->
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px;">
+                            <button class="btn" onclick="sendPaymentAsiacell()" style="background: linear-gradient(135deg, #e74c3c, #c0392b); color: white;">
+                                📱 ئاسیاسێڵ<br>
+                                <small>*123*10000*07701509411#</small>
+                            </button>
+                            <button class="btn" onclick="sendPaymentKorek()" style="background: linear-gradient(135deg, #27ae60, #229954); color: white;">
+                                📱 کۆڕەک<br>
+                                <small>*123*10000*07701509411#</small>
+                            </button>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                            <button class="btn" onclick="sendPaymentFIB()" style="background: linear-gradient(135deg, #3498db, #2980b9); color: white;">
+                                🏦 FIB Bank<br>
+                                <small>07701509411</small>
+                            </button>
+                            <button class="btn" onclick="sendPaymentSuperQi()" style="background: linear-gradient(135deg, #9b59b6, #8e44ad); color: white;">
+                                💳 SuperQi<br>
+                                <small>07701509411</small>
+                            </button>
+                        </div>
+
+                        <div style="text-align: center; margin-top: 15px; font-size: 14px; color: #666;">
+                            بڕی پێویست: <strong>١٠٠٠٠ دینار</strong><br>
+                            دوای ناردنی پارە، کۆدی چالاککردن ڕاستەوخۆ دەگات
+                        </div>
+                    </div>
+                </div>
+
+                <div id="usersList" class="user-list"></div>
+            </div>
+
+            <!-- Posts Management -->
+            <div id="postsManagementScreen" class="hidden">
+                <div class="form-container">
+                    <h3 style="text-align: center; color: #667eea;">🛠️ بەڕێوەبردنی خزمەتگوزاریەکان</h3>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number" id="totalPosts">0</div>
+                            <div class="stat-label">کۆی پۆستەکان</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="todayPosts">0</div>
+                            <div class="stat-label">پۆستی ئەمڕۆ</div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-danger" onclick="deleteAllPosts()" style="width: 100%; margin-bottom: 20px;">
+                        🗑️ سڕینەوەی هەموو پۆستەکان
+                    </button>
+                </div>
+
+                <div id="allPostsManagement"></div>
+            </div>
+
+            <!-- Super Admin Post Screen -->
+            <div id="superAdminPostScreen" class="hidden">
+                <div class="form-container">
+                    <h3 style="text-align: center; color: #667eea;">📝 پۆستکردنی سوپەر ئەدمین</h3>
+                    <p style="text-align: center; color: #666; margin-bottom: 20px;">پۆستەکانی سوپەر ئەدمین لەلاى هەموو بەکارهێنەران دەرکەوێت</p>
+
+                    <form id="superAdminPostForm" onsubmit="publishSuperAdminPost(event)">
+                        <div class="form-group">
+                            <label>📋 ناونیشان:</label>
+                            <input type="text" id="superAdminPostTitle" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>📝 پەیام:</label>
+                            <textarea id="superAdminPostMessage" rows="4" required placeholder="پەیامەکەت بنووسە کە بۆ هەموو بەکارهێنەران دەنێردرێت..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>🏷️ جۆری پەیام:</label>
+                            <select id="superAdminPostType" required>
+                                <option value="">هەڵبژێرە...</option>
+                                <option value="announcement">🔊 ڕاگەیاندن</option>
+                                <option value="update">🔄 نوێکردنەوە</option>
+                                <option value="warning">⚠️ ئاگاداری</option>
+                                <option value="info">ℹ️ زانیاری</option>
+                                <option value="promotion">🎉 پڕۆمۆشن</option>
+                            </select>
+                        </div>
+
+                        <div class="image-upload" onclick="document.getElementById('superAdminMediaUpload').click()">
+                            <p>📷 وێنە یان ڤیدیۆ زیاد بکە (ئیختیاری)</p>
+                            <input type="file" id="superAdminMediaUpload" accept="image/*,video/*" multiple style="display: none;" onchange="previewMedia(event, 'superAdminMediaPreview')">
+                        </div>
+                        <div id="superAdminMediaPreview" class="media-preview"></div>
+
+                        <button type="submit" class="btn" style="width: 100%;">📤 ناردنی پەیام بۆ هەموو بەکارهێنەران</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Contact Support -->
+            <div id="contactSupportScreen" class="hidden">
+                <div class="form-container">
+                    <h3 style="text-align: center; color: #667eea;">📞 پەیوەندی و وەرگرتنی کۆدی چالاککردن</h3>
+
+                    <div class="emergency-contacts">
+                        <div class="emergency-item">
+                            <span class="emergency-name">📞 پەیوەندی بۆ کۆدی چالاککردن</span>
+                            <span class="emergency-number">009647701509411</span>
+                        </div>
+                        <div class="emergency-item">
+                            <span class="emergency-name">💳 FIB Bank</span>
+                            <span class="emergency-number">پارەدان بۆ چالاککردن</span>
+                        </div>
+                        <div class="emergency-item">
+                            <span class="emergency-name">💳 SuperQi</span>
+                            <span class="emergency-number">پارەدان بۆ چالاککردن</span>
+                        </div>
+                        <div class="emergency-item">
+                            <span class="emergency-name">💳 ئاسیاسێڵ</span>
+                            <span class="emergency-number">پارەدان بۆ چالاککردن</span>
+                        </div>
+                        <div class="emergency-item">
+                            <span class="emergency-name">💳 کۆڕەک تیلیکۆم</span>
+                            <span class="emergency-number">پارەدان بۆ چالاککردن</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Screen -->
+            <div id="profileScreen" class="hidden">
+                <div class="form-container">
+                    <h3 style="text-align: center; color: #667eea;">👤 پرۆفایل</h3>
+
+                    <div id="profileInfo" class="profile-info"></div>
+
+                    <button class="btn btn-secondary" onclick="editProfile()" style="width: 100%; margin-bottom: 10px;">
+                        ✏️ دەستکاریکردن
+                    </button>
+
+                    <button class="btn btn-danger" onclick="confirmLogout()" style="width: 100%;">
+                        🚪 دەرچوون
+                    </button>
+                </div>
+            </div>
+
+            <!-- Calculator Screen -->
+            <div id="calculatorScreen" class="hidden">
+                <div class="calculator-container">
+                    <h3 style="text-align: center; margin-bottom: 30px; color: white;">🧮 حاسیبەی پیشەیی</h3>
+
+                    <input type="text" id="calculatorDisplay" class="calculator-display" readonly value="0">
+
+                    <div class="calculator-buttons">
+                        <button class="calc-btn clear" onclick="clearCalculator()">C</button>
+                        <button class="calc-btn operator" onclick="appendToCalculator('/')">÷</button>
+                        <button class="calc-btn operator" onclick="appendToCalculator('*')">×</button>
+                        <button class="calc-btn clear" onclick="deleteLast()">⌫</button>
+
+                        <button class="calc-btn" onclick="appendToCalculator('7')">7</button>
+                        <button class="calc-btn" onclick="appendToCalculator('8')">8</button>
+                        <button class="calc-btn" onclick="appendToCalculator('9')">9</button>
+                        <button class="calc-btn operator" onclick="appendToCalculator('-')">−</button>
+
+                        <button class="calc-btn" onclick="appendToCalculator('4')">4</button>
+                        <button class="calc-btn" onclick="appendToCalculator('5')">5</button>
+                        <button class="calc-btn" onclick="appendToCalculator('6')">6</button>
+                        <button class="calc-btn operator" onclick="appendToCalculator('+')">+</button>
+
+                        <button class="calc-btn" onclick="appendToCalculator('1')">1</button>
+                        <button class="calc-btn" onclick="appendToCalculator('2')">2</button>
+                        <button class="calc-btn" onclick="appendToCalculator('3')">3</button>
+                        <button class="calc-btn equals" onclick="calculateResult()" style="grid-row: span 2;">=</button>
+
+                        <button class="calc-btn" onclick="appendToCalculator('0')" style="grid-column: span 2;">0</button>
+                        <button class="calc-btn" onclick="appendToCalculator('.')">.</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modals -->
+        <!-- Menu Modal -->
+        <div id="menuModal" class="menu-modal hidden">
+            <div class="menu-content">
+                <h3 style="color: white; margin-bottom: 20px;">📋 مێنۆ</h3>
+
+                <div class="menu-item" onclick="showScreen('profileScreen'); hideMenu();">
+                    👤 پرۆفایل
+                </div>
+
+                <div class="menu-item" onclick="showCurrentDateTime(); hideMenu();">
+                    🕐 سەعات و بەروار
+                </div>
+
+                <div class="menu-item" onclick="showScreen('calculatorScreen'); hideMenu();">
+                    🧮 حاسیبە
+                </div>
+
+                <div class="menu-item" onclick="showScreen('emergencyScreen'); hideMenu();">
+                    🚨 فریاکەوتن
+                </div>
+
+                <div class="menu-item" id="superAdminMenuItem" onclick="showScreen('superAdminScreen'); hideMenu();" style="display: none;">
+                    🔧 سوپەر ئەدمین
+                </div>
+
+                <div class="menu-item" onclick="toggleAppearanceSubmenu();">
+                    🎨 ڕووکار
+                    <span id="appearanceArrow" style="float: right;">▶</span>
+                </div>
+
+                <div id="appearanceSubmenu" class="submenu hidden">
+                    <div class="menu-item submenu-item" onclick="setTheme('light'); hideMenu();">
+                        ☀️ ڕووناک
+                        <span id="lightCheck" class="theme-check">✓</span>
+                    </div>
+                    <div class="menu-item submenu-item" onclick="setTheme('dark'); hideMenu();">
+                        🌙 تاریک
+                        <span id="darkCheck" class="theme-check hidden">✓</span>
+                    </div>
+                    <div class="menu-item submenu-item" onclick="setTheme('system'); hideMenu();">
+                        💻 شوێنکەوتنی سیستەم
+                        <span id="systemCheck" class="theme-check hidden">✓</span>
+                    </div>
+                </div>
+
+                <div class="menu-item" onclick="showExitConfirmation();">
+                    🚪 دەرچوون
+                </div>
+
+                <div class="menu-item" onclick="hideMenu();">
+                    ❌ داخستن
+                </div>
+            </div>
+        </div>
+
+        <!-- Notification Modal -->
+        <div id="notificationModal" class="notification hidden">
+            <div class="notification-content">
+                <h3 id="notificationTitle"></h3>
+                <p id="notificationMessage"></p>
+                <button class="btn" onclick="hideNotification()">باشە</button>
+            </div>
+        </div>
+
+        <!-- Exit Confirmation Modal -->
+        <div id="exitConfirmationModal" class="notification hidden">
+            <div class="notification-content">
+                <h3>🚪 دەرچوون</h3>
+                <p>دڵنیایت کە دەتەوێت دەربچیت؟</p>
+                <button class="btn btn-danger" onclick="confirmExit()">بەڵێ، دەرچوون</button>
+                <button class="btn btn-secondary" onclick="hideExitConfirmation()">نەخێر</button>
+            </div>
+        </div>
+
+        <!-- Logout Confirmation Modal -->
+        <div id="logoutModal" class="notification hidden">
+            <div class="notification-content">
+                <h3>🚪 دەرچوون</h3>
+                <p>دڵنیایت کە دەتەوێت دەربچیت؟</p>
+                <button class="btn btn-danger" onclick="window.close();">بەڵێ، دەرچوون</button>
+                <button class="btn btn-secondary" onclick="hideLogoutModal()">نەخێر</button>
+            </div>
+        </div>
+
+        <!-- Activation Notification -->
+        <div id="activationNotification" class="activation-notification hidden">
+            <div style="margin-bottom: 15px;">
+                ⚠️ پێویستە ئەکاونتەکەت چالاک بکەیت!
+            </div>
+            <div style="margin-bottom: 15px;">
+                📞 پەیوەندی: 009647701509411
+            </div>
+            <div style="margin-bottom: 15px;">
+                <input type="text" id="activationCode" placeholder="کۆدی چالاککردن" style="padding: 8px; border-radius: 5px; border: none; margin-right: 10px;">
+                <button class="btn btn-small" onclick="activateAccount()">چالاککردن</button>
+            </div>
+            <button class="btn btn-small btn-secondary" onclick="hideActivationNotification()">دواتر</button>
+        </div>
+
+        <!-- Booking Modal -->
+        <div id="bookingModal" class="notification hidden">
+            <div class="notification-content">
+                <h3>💳 حجزکردن</h3>
+                <p id="bookingDetails"></p>
+
+                <div class="payment-methods">
+                    <h4>شێوازی پارەدان هەڵبژێرە:</h4>
+                    <div class="payment-method" onclick="selectPaymentMethod('fib')">
+                        <span>💳 FIB Bank</span>
+                    </div>
+                    <div class="payment-method" onclick="selectPaymentMethod('superqi')">
+                        <span>💳 SuperQi</span>
+                    </div>
+                    <div class="payment-method" onclick="selectPaymentMethod('asiacell')">
+                        <span>💳 ئاسیاسێڵ</span>
+                    </div>
+                    <div class="payment-method" onclick="selectPaymentMethod('korek')">
+                        <span>💳 کۆڕەک تیلیکۆم</span>
+                    </div>
+                </div>
+
+                <button class="btn" onclick="processBooking()" id="confirmBookingBtn" disabled>پارەدان و حجزکردن</button>
+                <button class="btn btn-secondary" onclick="hideBookingModal()">هەڵوەشاندنەوە</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global Variables
+        let currentUser = null;
+        let currentService = '';
+        let screenHistory = [];
+        let mediaFiles = {};
+        let selectedPaymentMethod = null;
+        let currentBookingPost = null;
+
+        // Sample data
+        let users = [
+            {
+                id: 1,
+                fullName: 'سوپەر ئەدمین',
+                phone: '07700000000',
+                email: 'superadmin@tourism.krd',
+                username: 'mahdi',
+                password: 'Sh@yan2012',
+                serviceType: 'admin',
+                profileImage: null,
+                registrationDate: new Date().toISOString(),
+                isActive: true,
+                status: 'active',
+                trialEndDate: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString(),
+                activationCode: 'SUPER2024',
+                isSuperAdmin: true,
+                gender: 'male',
+                age: 35
+            },
+            {
+                id: 2,
+                fullName: 'ئاحمەد محەمەد',
+                phone: '07701111111',
+                email: 'ahmad@hotel.com',
+                username: 'ahmad_hotel',
+                password: 'password123',
+                serviceType: 'hotels',
+                profileImage: null,
+                registrationDate: new Date().toISOString(),
+                isActive: true,
+                status: 'active',
+                trialEndDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(),
+                activationCode: 'HOTEL001',
+                isSuperAdmin: false,
+                gender: 'male',
+                age: 28
+            },
+            {
+                id: 3,
+                fullName: 'فاتیمە عەلی',
+                phone: '07702222222',
+                email: 'fatima@restaurant.com',
+                username: 'fatima_rest',
+                password: 'password123',
+                serviceType: 'restaurants',
+                profileImage: null,
+                registrationDate: new Date().toISOString(),
+                isActive: false,
+                status: 'trial',
+                trialEndDate: new Date(Date.now() + 1 * 60 * 60 * 1000).toISOString(),
+                activationCode: 'REST001',
+                isSuperAdmin: false,
+                gender: 'female',
+                age: 32
+            },
+            {
+                id: 4,
+                fullName: 'کاروان حەسەن',
+                phone: '07703333333',
+                email: 'karwan@transport.com',
+                username: 'karwan_trans',
+                password: 'password123',
+                serviceType: 'transport',
+                profileImage: null,
+                registrationDate: new Date().toISOString(),
+                isActive: true,
+                status: 'active',
+                trialEndDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(),
+                activationCode: 'TRANS001',
+                isSuperAdmin: false,
+                gender: 'male',
+                age: 45
+            },
+            {
+                id: 5,
+                fullName: 'زەینەب ئیبراهیم',
+                phone: '07704444444',
+                email: 'zainab@tourist.com',
+                username: 'zainab_tour',
+                password: 'password123',
+                serviceType: 'tourist',
+                profileImage: null,
+                registrationDate: new Date().toISOString(),
+                isActive: false,
+                status: 'needs_activation',
+                trialEndDate: new Date(Date.now() - 1 * 60 * 60 * 1000).toISOString(),
+                activationCode: 'TOUR001',
+                isSuperAdmin: false,
+                gender: 'female',
+                age: 24
+            },
+            {
+                id: 6,
+                fullName: 'عومەر ڕەشید',
+                phone: '07705555555',
+                email: 'omar@medical.com',
+                username: 'omar_med',
+                password: 'password123',
+                serviceType: 'medical',
+                profileImage: null,
+                registrationDate: new Date().toISOString(),
+                isActive: true,
+                status: 'active',
+                trialEndDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(),
+                activationCode: 'MED001',
+                isSuperAdmin: false,
+                gender: 'male',
+                age: 52,
+                registrationFee: 10000,
+                activationFee: 10000,
+                paymentMethod: 'fib'
+            }
+        ];
+
+        // Revenue tracking
+        let transactions = [
+            {
+                id: 1,
+                userId: 2,
+                type: 'registration',
+                amount: 10000,
+                paymentMethod: 'fib',
+                date: new Date().toISOString(),
+                description: 'تۆمارکردنی ئەکاونت - ئاحمەد محەمەد'
+            },
+            {
+                id: 2,
+                userId: 2,
+                type: 'activation',
+                amount: 10000,
+                paymentMethod: 'fib',
+                date: new Date().toISOString(),
+                description: 'چالاککردنی ئەکاونت - ئاحمەد محەمەد'
+            },
+            {
+                id: 3,
+                userId: 3,
+                type: 'registration',
+                amount: 10000,
+                paymentMethod: 'superqi',
+                date: new Date().toISOString(),
+                description: 'تۆمارکردنی ئەکاونت - فاتیمە عەلی'
+            },
+            {
+                id: 4,
+                userId: 4,
+                type: 'activation',
+                amount: 10000,
+                paymentMethod: 'asiacell',
+                date: new Date().toISOString(),
+                description: 'چالاککردنی ئەکاونت - کاروان حەسەن'
+            },
+            {
+                id: 5,
+                userId: 6,
+                type: 'registration',
+                amount: 10000,
+                paymentMethod: 'korek',
+                date: new Date().toISOString(),
+                description: 'تۆمارکردنی ئەکاونت - عومەر ڕەشید'
+            }
+        ];
+
+        let posts = [
+            {
+                id: 101,
+                userId: 1,
+                serviceType: 'hotels',
+                title: 'هوتێلی چوارچرا - سلێمانی',
+                description: 'هوتێلێکی لوکس لە دڵی شاری سلێمانی، خزمەتگوزاری نایاب و ژووری فراوان.',
+                price: 150000,
+                capacity: 20,
+                contact: '07701234567',
+                email: 'info@chwarchehra.com',
+                requirements: 'پێویستە پێشوەختە حجز بکرێت.',
+                createdAt: new Date().toISOString(),
+                bookedCount: 5,
+                mediaFiles: []
+            },
+            {
+                id: 102,
+                userId: 1,
+                serviceType: 'restaurants',
+                title: 'چێشتخانەی فەرەح - هەولێر',
+                description: 'باشترین خواردنە عێراقی و کوردەوارییەکان لە کەشێکی خۆشدا.',
+                price: 25000,
+                capacity: 50,
+                contact: '07501234567',
+                email: 'farah@restaurant.com',
+                requirements: 'حجزکردن بۆ گروپە گەورەکان.',
+                createdAt: new Date().toISOString(),
+                bookedCount: 10,
+                mediaFiles: []
+            },
+            {
+                id: 103,
+                userId: 1,
+                serviceType: 'transport',
+                title: 'تاکسی شاری - خزمەتگوزاری 24 کاتژمێر',
+                description: 'خزمەتگوزاری تاکسی خێرا و متمانەپێکراو لە سەرانسەری شاردا.',
+                price: 10000,
+                capacity: null,
+                contact: '07709876543',
+                email: 'citytaxi@example.com',
+                requirements: 'نرخ بەپێی مەودا دەگۆڕێت.',
+                createdAt: new Date().toISOString(),
+                bookedCount: 0,
+                mediaFiles: []
+            },
+            {
+                id: 104,
+                userId: 1,
+                serviceType: 'tours',
+                title: 'گەشتی شاخەکانی کوردستان - 3 ڕۆژ',
+                description: 'گەشتێکی سەرنجڕاکێش بۆ دۆزینەوەی جوانییەکانی سروشتی کوردستان.',
+                price: 300000,
+                capacity: 15,
+                contact: '07701112233',
+                email: 'krdtours@example.com',
+                requirements: 'پێویستە جلوبەرگی گونجاو بۆ شاخەوانی لەبەر بکرێت.',
+                createdAt: new Date().toISOString(),
+                bookedCount: 3,
+                mediaFiles: []
+            },
+            {
+                id: 105,
+                userId: 1,
+                serviceType: 'entertainment',
+                title: 'سینەما سالم - نمایشەکانی ئەمڕۆ',
+                description: 'نوێترین فیلمەکان لە باشترین هۆڵی سینەمادا.',
+                price: 10000,
+                capacity: null,
+                contact: '07704445566',
+                email: 'salemcinema@example.com',
+                requirements: 'تکایە پێشوەختە بلیت ببڕە.',
+                createdAt: new Date().toISOString(),
+                bookedCount: 0,
+                mediaFiles: []
+            },
+            {
+                id: 106,
+                userId: 1,
+                serviceType: 'shopping',
+                title: 'مۆڵی ماجیدی - هەموو پێداویستییەکان لە یەک شوێن',
+                description: 'گەورەترین مۆڵ لە ناوچەکەدا، هەموو براندە جیهانی و خۆجێییەکان.',
+                price: null,
+                capacity: null,
+                contact: '07507778899',
+                email: 'majidi@mall.com',
+                requirements: 'کاتەکانی کارکردن: 10:00 بەیانی - 10:00 شەو.',
+                createdAt: new Date().toISOString(),
+                bookedCount: 0,
+                mediaFiles: []
+            },
+            {
+                id: 107,
+                userId: 1,
+                serviceType: 'services',
+                title: 'خزمەتگوزاری پاککردنەوەی ماڵان - خێرا و کوالیتی بەرز',
+                description: 'پاککردنەوەی قووڵ و گشتی بۆ ماڵ و ئۆفیسەکان.',
+                price: 75000,
+                capacity: null,
+                contact: '07701231234',
+                email: 'cleaning@service.com',
+                requirements: 'پێویستە پێشوەختە کات دیاری بکرێت.',
+                createdAt: new Date().toISOString(),
+                bookedCount: 0,
+                mediaFiles: []
+            },
+            {
+                id: 108,
+                userId: 1,
+                serviceType: 'medical',
+                title: 'کلینیکی ددانپزیشکی د. ئاراس',
+                description: 'چارەسەری ددان بە باشترین ئامێر و تەکنەلۆژیا.',
+                price: 50000,
+                capacity: null,
+                contact: '07709998877',
+                email: 'dr.aras@clinic.com',
+                requirements: 'پێویستە کات دیاری بکرێت.',
+                createdAt: new Date().toISOString(),
+                bookedCount: 0,
+                mediaFiles: []
+            },
+            {
+                id: 109,
+                userId: 1,
+                serviceType: 'currency_exchange',
+                title: 'نووسینگەی گۆڕینەوەی دراو - نرخی گونجاو',
+                description: 'گۆڕینەوەی هەموو جۆرەکانی دراو بە نرخی ڕۆژ.',
+                price: null,
+                capacity: null,
+                contact: '07701239876',
+                email: 'exchange@office.com',
+                requirements: 'پێویستە ناسنامەی فەرمی پێ بێت.',
+                createdAt: new Date().toISOString(),
+                bookedCount: 0,
+                mediaFiles: []
+            },
+            {
+                id: 110,
+                userId: 1,
+                serviceType: 'clinic_hospital',
+                title: 'نەخۆشخانەی شار - خزمەتگوزاری 24 کاتژمێر',
+                description: 'خزمەتگوزاری پزیشکی فریاکەوتن و نەشتەرگەری.',
+                price: null,
+                capacity: null,
+                contact: '07701122334',
+                email: 'cityhospital@example.com',
+                requirements: 'بۆ حاڵەتی لەناکاو.',
+                createdAt: new Date().toISOString(),
+                bookedCount: 0,
+                mediaFiles: []
+            }
+        ];
+
+        let activationCodes = [];
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            updateDateTime();
+            setInterval(updateDateTime, 1000);
+            generateInitialActivationCodes();
+            initializeTheme(); // Initialize theme on page load
+
+            // Check for trial users every 15 minutes
+            setInterval(checkTrialUsers, 15 * 60 * 1000);
+        });
+
+        // DateTime functions
+        function updateDateTime() {
+            const now = new Date();
+            const options = {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                timeZone: 'Asia/Baghdad'
+            };
+
+            document.getElementById('currentDateTime').textContent =
+                now.toLocaleDateString('ku', options);
+        }
+
+        function showCurrentDateTime() {
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('ku', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                weekday: 'long'
+            });
+            const timeStr = now.toLocaleTimeString('ku');
+
+            showNotification('🕐 سەعات و بەروار', `${dateStr}\n${timeStr}`);
+        }
+
+        // Screen management
+        function showScreen(screenId) {
+            // Hide all screens
+            const screens = document.querySelectorAll('.content > div');
+            screens.forEach(screen => screen.classList.add('hidden'));
+
+            // Show target screen
+            if (screenId === 'serviceScreen') {
+                document.getElementById('serviceScreen').classList.remove('hidden');
+            } else {
+                document.getElementById(screenId).classList.remove('hidden');
+            }
+
+            // Update header
+            updateHeader(screenId);
+
+            // Show/hide back button
+            const backBtn = document.querySelector('.back-btn');
+            if (screenId === 'welcomeScreen') {
+                backBtn.classList.add('hidden');
+                screenHistory = [];
+            } else {
+                backBtn.classList.remove('hidden');
+                if (screenHistory[screenHistory.length - 1] !== screenId) {
+                    screenHistory.push(screenId);
+                }
+            }
+
+            // Load screen data
+            loadScreenData(screenId);
+        }
+
+        function showServiceScreen(serviceType) {
+            currentService = serviceType;
+
+            // Update service form based on user type and service
+            updateServiceForm(serviceType);
+
+            showScreen('serviceScreen');
+            loadServicePosts(serviceType);
+        }
+
+        function updateServiceForm(serviceType) {
+            const serviceTitle = document.getElementById('serviceTitle');
+            const priceGroup = document.getElementById('priceGroup');
+            const capacityGroup = document.getElementById('capacityGroup');
+            const requirementsGroup = document.getElementById('requirementsGroup');
+
+            const serviceNames = {
+                'hotels': '🏨 هوتێل و نیشتەجێبوون',
+                'restaurants': '🍽️ چێشتخانە و خواردن',
+                'transport': '🚗 گواستنەوە',
+                'tours': '🗺️ گەشتیاری',
+                'entertainment': '🎭 کاتی خۆش',
+                'shopping': '🛍️ بازاڕ و کڕین',
+                'services': '🔧 خزمەتگوزاریەکان',
+                'medical': '⚕️ پزیشکی',
+                'currency_exchange': '💱 گۆڕینەوەی دراو',
+                'clinic_hospital': '🏥 نۆڕێنگە و نەخۆشخانە'
+            };
+
+            serviceTitle.textContent = serviceNames[serviceType] || serviceType;
+
+            // Show/hide fields based on user type
+            if (currentUser && currentUser.serviceType === 'tourist') {
+                // Tourist users only see basic fields
+                priceGroup.style.display = 'none';
+                capacityGroup.style.display = 'none';
+                requirementsGroup.style.display = 'block';
+
+                // Clear price and capacity
+                document.getElementById('postPrice').value = '';
+                document.getElementById('postCapacity').value = '';
+            } else {
+                // Service providers see all fields
+                priceGroup.style.display = 'block';
+                capacityGroup.style.display = 'block';
+                requirementsGroup.style.display = 'block';
+            }
+
+            // Check if user can post to this service
+            const postForm = document.getElementById('postForm');
+            if (currentUser && currentUser.serviceType !== 'tourist' && currentUser.serviceType !== serviceType && !currentUser.isSuperAdmin) {
+                postForm.style.display = 'none';
+            } else {
+                postForm.style.display = 'block';
+            }
+        }
+
+        function goBack() {
+            if (screenHistory.length > 1) {
+                screenHistory.pop(); // Remove current screen
+                const previousScreen = screenHistory.pop(); // Get previous screen
+                showScreen(previousScreen);
+            } else {
+                showScreen('welcomeScreen');
+            }
+        }
+
+        function updateHeader(screenId) {
+            const headerTitle = document.getElementById('headerTitle');
+            const headerSubtitle = document.getElementById('headerSubtitle');
+
+            const serviceNames = {
+                'hotels': { title: '🏨 هوتێل و نیشتەجێبوون', subtitle: 'بەشی هوتێل و جێی نیشتەجێبوون' },
+                'restaurants': { title: '🍽️ چێشتخانە و خواردن', subtitle: 'بەشی چێشتخانە و خۆراک' },
+                'transport': { title: '🚗 گواستنەوە', subtitle: 'بەشی گواستنەوە و هاتووچۆ' },
+                'tours': { title: '🗺️ گەشتیاری', subtitle: 'بەشی گەشت و سەردانی شوێنەکان' },
+                'entertainment': { title: '🎭 کاتی خۆش', subtitle: 'بەشی کاتی خۆش و چالاکی' },
+                'shopping': { title: '🛍️ بازاڕ و کڕین', subtitle: 'بەشی بازاڕکردن و کڕین' },
+                'services': { title: '🔧 خزمەتگوزاریەکان', subtitle: 'بەشی خزمەتگوزاریە جۆراوجۆرەکان' },
+                'medical': { title: '⚕️ پزیشکی', subtitle: 'بەشی خزمەتگوزاریە پزیشکیەکان' },
+                'currency_exchange': { title: '💱 گۆڕینەوەی دراو', subtitle: 'بەشی گۆڕینەوەی دراو و خزمەتگوزاری دارایی' },
+                'clinic_hospital': { title: '🏥 نۆڕێنگە و نەخۆشخانە', subtitle: 'بەشی خزمەتگوزاری نۆڕێنگە و نەخۆشخانە' }
+            };
+
+            switch(screenId) {
+                case 'serviceScreen':
+                    if (serviceNames[currentService]) {
+                        headerTitle.textContent = serviceNames[currentService].title;
+                        headerSubtitle.textContent = serviceNames[currentService].subtitle;
+                    }
+                    break;
+                case 'dashboardScreen':
+                    headerTitle.textContent = '🏠 سەرەکی';
+                    headerSubtitle.textContent = 'پانێڵی بەکارهێنەر';
+                    break;
+                case 'allServicesScreen':
+                    headerTitle.textContent = '📋 هەموو خزمەتگوزاریەکان';
+                    headerSubtitle.textContent = 'تەواوی خزمەتگوزاریەکان لە یەکجا';
+                    break;
+                case 'emergencyScreen':
+                    headerTitle.textContent = '🚨 فریاکەوتن';
+                    headerSubtitle.textContent = 'تەلەفۆنە گرنگەکان';
+                    break;
+                case 'superAdminScreen':
+                    headerTitle.textContent = '🔧 سوپەر ئەدمین';
+                    headerSubtitle.textContent = 'بەڕێوەبردنی سیستەم';
+                    break;
+                case 'statisticsScreen':
+                    headerTitle.textContent = '📊 ئامار';
+                    headerSubtitle.textContent = 'ئاماری بەکارهێنەران';
+                    break;
+                case 'revenueScreen':
+                    headerTitle.textContent = '💰 کۆی داهات';
+                    headerSubtitle.textContent = 'داهاتی کۆکراوە';
+                    break;
+                case 'profileScreen':
+                    headerTitle.textContent = '👤 پرۆفایل';
+                    headerSubtitle.textContent = 'زانیاری کەسی';
+                    break;
+                case 'calculatorScreen':
+                    headerTitle.textContent = '🧮 حاسیبە';
+                    headerSubtitle.textContent = 'ئامێری حیساب';
+                    break;
+                default:
+                    headerTitle.textContent = '🌟 خزمەتگوزاریی گەشتیاری';
+                    headerSubtitle.textContent = 'پلەتفۆرمی یەکگرتووی خزمەتگوزاریەکان';
+            }
+        }
+
+        function loadScreenData(screenId) {
+            switch(screenId) {
+                case 'dashboardScreen':
+                    updateUserDashboard();
+                    break;
+                case 'serviceScreen':
+                    loadServicePosts(currentService);
+                    break;
+                case 'allServicesScreen':
+                    loadAllServicePosts();
+                    break;
+                case 'superAdminScreen':
+                    updateSuperAdminStats();
+                    break;
+                case 'statisticsScreen':
+                    loadStatistics();
+                    break;
+                case 'revenueScreen':
+                    loadRevenue();
+                    break;
+                case 'usersManagementScreen':
+                    loadUsersManagement();
+                    break;
+                case 'postsManagementScreen':
+                    loadPostsManagement();
+                    break;
+                case 'activationCodesScreen':
+                    loadActivationCodes();
+                    break;
+                case 'profileScreen':
+                    loadProfile();
+                    break;
+            }
+        }
+
+        // Authentication Functions
+        function register(event) {
+            event.preventDefault();
+
+            const fullName = document.getElementById('registerFullName').value.trim();
+            const phone = document.getElementById('registerPhone').value.trim();
+            const email = document.getElementById('registerEmail').value.trim();
+            const age = parseInt(document.getElementById('registerAge').value);
+            const gender = document.getElementById('registerGender').value;
+            const username = document.getElementById('registerUsername').value.trim();
+            const password = document.getElementById('registerPassword').value.trim();
+            const serviceType = document.getElementById('registerServiceType').value;
+
+            // Check if username already exists
+            if (users.find(user => user.username === username)) {
+                alert('❌ ئەم ناوی بەکارهێنەرە بەکارهێنراوە!');
+                return;
+            }
+
+            // Create new user with 1 hour trial
+            const newUser = {
+                id: Date.now(),
+                fullName,
+                phone,
+                email,
+                age,
+                gender,
+                username,
+                password,
+                serviceType,
+                profileImage: null,
+                registrationDate: new Date().toISOString(),
+                isActive: false,
+                status: 'trial',
+                trialEndDate: new Date(Date.now() + 60 * 60 * 1000).toISOString(), // 1 hour trial
+                activationCode: generateActivationCode(),
+                isSuperAdmin: false
+            };
+
+            users.push(newUser);
+
+            // Show success message without activation code
+            showNotification('✅ تۆمارکردن سەرکەوتوو بوو!',
+                `بەخێربێیت ${fullName}!\n\nئەکاونتەکەت دروستکراوە و دەتوانیت بۆ ماوەی ١ کاتژمێر بەبێ چالاککردن بەکاری بهێنیت.\n\nبۆ چالاککردنی تەواو، پەیوەندی بکە بە: 009647701509411\n\nیان پارە بنێرە بۆ ژمارەی: 07701509411 بە بڕی ١٠٠٠٠ دینار`);
+
+            // Clear form
+            document.getElementById('registerForm').reset();
+            document.getElementById('profileImagePreview').innerHTML = '';
+
+            // Go to login screen
+            setTimeout(() => {
+                showScreen('loginScreen');
+            }, 3000);
+        }
+
+        function login(event) {
+            event.preventDefault();
+
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value.trim();
+
+            // Find user
+            const user = users.find(u => u.username === username && u.password === password);
+
+            if (!user) {
+                alert('❌ ناوی بەکارهێنەر یان تێپەڕەوشە هەڵەیە!');
+                return;
+            }
+
+            // Set current user
+            currentUser = user;
+
+            // Clear form
+            document.getElementById('loginUsername').value = '';
+            document.getElementById('loginPassword').value = '';
+
+            // Show appropriate dashboard
+            if (user.isSuperAdmin) {
+                document.getElementById('superAdminMenuItem').style.display = 'block';
+                showScreen('superAdminScreen');
+            } else {
+                showScreen('dashboardScreen');
+            }
+
+            // Check activation status
+            checkActivationStatus();
+        }
+
+        function logout() {
+            currentUser = null;
+            screenHistory = [];
+            hideActivationNotification();
+            hideLogoutModal();
+            document.getElementById('superAdminMenuItem').style.display = 'none';
+            window.close(); // Close the application
+        }
+
+        function confirmLogout() {
+            document.getElementById('logoutModal').classList.remove('hidden');
+        }
+
+        function hideLogoutModal() {
+            document.getElementById('logoutModal').classList.add('hidden');
+        }
+
+        // User Management Functions
+        function updateUserDashboard() {
+            if (!currentUser) return;
+
+            const welcomeElement = document.getElementById('userWelcome');
+            const statusElement = document.getElementById('userStatus');
+
+            welcomeElement.textContent = `بەخێربێیت ${currentUser.fullName}! 👋`;
+
+            // Update user status
+            const now = new Date();
+            const trialEnd = new Date(currentUser.trialEndDate);
+
+            if (currentUser.isActive) {
+                statusElement.innerHTML = `
+                    <div class="status active">✅ ئەکاونتی چالاکراو</div>
+                `;
+            } else if (now < trialEnd) {
+                const minutesLeft = Math.ceil((trialEnd - now) / (1000 * 60));
+                statusElement.innerHTML = `
+                    <div class="status trial">⏳ ماوەی تاقیکردنەوە: ${minutesLeft} خولەک</div>
+                `;
+            } else {
+                statusElement.innerHTML = `
+                    <div class="status expired">❌ ماوەی تاقیکردنەوە بەسەرچووە</div>
+                `;
+            }
+        }
+
+        function checkActivationStatus() {
+            if (!currentUser || currentUser.isSuperAdmin) return;
+
+            const now = new Date();
+            const trialEnd = new Date(currentUser.trialEndDate);
+            const minutesLeft = Math.ceil((trialEnd - now) / (1000 * 60));
+
+            if (!currentUser.isActive) {
+                if (now >= trialEnd) {
+                    // Trial period expired
+                    currentUser.status = 'needs_activation';
+                    showActivationNotification();
+                } else {
+                    // Still in trial period
+                    currentUser.status = 'trial';
+                    if (minutesLeft <= 30) { // Show warning when 30 minutes or less remaining
+                        showTimeNotification(`⏰ ماوەی تاقیکردنەوە: ${minutesLeft} خولەک مایەوە`);
+                    }
+                }
+            }
+        }
+
+        function checkTrialUsers() {
+            if (!currentUser || currentUser.isSuperAdmin) return;
+
+            const now = new Date();
+            const trialEnd = new Date(currentUser.trialEndDate);
+            const minutesLeft = Math.ceil((trialEnd - now) / (1000 * 60));
+
+            if (!currentUser.isActive && now < trialEnd) {
+                // Show notification every 15 minutes during trial
+                if (minutesLeft <= 45 && minutesLeft % 15 === 0) { // Show at 45, 30, 15 minutes
+                    showTimeNotification(`⏰ ماوەی تاقیکردنەوە: ${minutesLeft} خولەک مایەوە\n\nبۆ چالاککردن پەیوەندی بکە: 009647701509411`);
+                }
+            } else if (!currentUser.isActive && now >= trialEnd) {
+                // Trial expired, force activation
+                currentUser.status = 'needs_activation';
+                showActivationNotification();
+            }
+        }
+
+        function activateAccount() {
+            const enteredCode = document.getElementById('activationCode').value.trim().toUpperCase();
+
+            if (!currentUser) return;
+
+            // Check if code exists and is available
+            const codeObj = activationCodes.find(code => code.code === enteredCode && !code.used);
+
+            if (codeObj || enteredCode === currentUser.activationCode) {
+                currentUser.isActive = true;
+                currentUser.status = 'active';
+
+                // Mark code as used
+                if (codeObj) {
+                    codeObj.used = true;
+                    codeObj.usedBy = currentUser.username;
+                    codeObj.usedDate = new Date().toISOString();
+                }
+
+                hideActivationNotification();
+                updateUserDashboard();
+                showNotification('✅ ئەکاونتەکە بە سەرکەوتوویی چالاک کرا!');
+            } else {
+                alert('❌ کۆدی چالاکردن هەڵەیە یان بەکارهاتووە!');
+            }
+        }
+
+        // Payment Activation Functions
+        function requestActivationCode() {
+            const enteredCode = document.getElementById('activationCodeInput').value.trim().toUpperCase();
+
+            if (!enteredCode) {
+                alert('❌ تکایە کۆدی چالاککردن بنووسە!');
+                return;
+            }
+
+            // Check if code exists and is available
+            const codeObj = activationCodes.find(code => code.code === enteredCode && !code.used);
+
+            if (codeObj) {
+                if (currentUser) {
+                    currentUser.isActive = true;
+                    currentUser.status = 'active';
+
+                    // Mark code as used
+                    codeObj.used = true;
+                    codeObj.usedBy = currentUser.username;
+                    codeObj.usedDate = new Date().toISOString();
+
+                    // Add transaction record
+                    transactions.push({
+                        id: transactions.length + 1,
+                        userId: currentUser.id,
+                        type: 'activation',
+                        amount: 10000,
+                        paymentMethod: 'code',
+                        date: new Date().toISOString(),
+                        description: `چالاککردنی ئەکاونت بە کۆد - ${currentUser.fullName}`
+                    });
+
+                    hideActivationNotification();
+                    updateUserDashboard();
+                    showNotification('✅ ئەکاونتەکە بە سەرکەوتوویی چالاک کرا!');
+                    document.getElementById('activationCodeInput').value = '';
+                } else {
+                    alert('❌ تکایە سەرەتا چوونە ژوورەوە بکە!');
+                }
+            } else {
+                alert('❌ کۆدی چالاکردن هەڵەیە یان بەکارهاتووە!');
+            }
+        }
+
+        function sendPaymentAsiacell() {
+            const phoneNumber = '*123*10000*07701509411#';
+            showNotification('📱 ئاسیاسێڵ',
+                `بۆ ناردنی ١٠٠٠٠ دینار:\n\n${phoneNumber}\n\nئەم ژمارەیە لە تەلەفۆنەکەت بگەڕێ\n\nدوای ناردنی پارە، کۆدی چالاککردن دەگات`);
+
+            // Simulate payment success after 3 seconds (for demo)
+            setTimeout(() => {
+                simulatePaymentSuccess('asiacell');
+            }, 3000);
+        }
+
+        function sendPaymentKorek() {
+            const phoneNumber = '*123*10000*07701509411#';
+            showNotification('📱 کۆڕەک تیلیکۆم',
+                `بۆ ناردنی ١٠٠٠٠ دینار:\n\n${phoneNumber}\n\nئەم ژمارەیە لە تەلەفۆنەکەت بگەڕێ\n\nدوای ناردنی پارە، کۆدی چالاککردن دەگات`);
+
+            // Simulate payment success after 3 seconds (for demo)
+            setTimeout(() => {
+                simulatePaymentSuccess('korek');
+            }, 3000);
+        }
+
+        function sendPaymentFIB() {
+            showNotification('🏦 FIB Bank',
+                `بۆ ناردنی ١٠٠٠٠ دینار:\n\nژمارەی ئەکاونت: 07701509411\n\nبە ڕێگەی ئەپی FIB یان لە بانکەکە\n\nدوای ناردنی پارە، کۆدی چالاککردن دەگات`);
+
+            // Simulate payment success after 5 seconds (for demo)
+            setTimeout(() => {
+                simulatePaymentSuccess('fib');
+            }, 5000);
+        }
+
+        function sendPaymentSuperQi() {
+            showNotification('💳 SuperQi',
+                `بۆ ناردنی ١٠٠٠٠ دینار:\n\nژمارەی مۆبایل: 07701509411\n\nبە ڕێگەی ئەپی SuperQi\n\nدوای ناردنی پارە، کۆدی چالاککردن دەگات`);
+
+            // Simulate payment success after 5 seconds (for demo)
+            setTimeout(() => {
+                simulatePaymentSuccess('superqi');
+            }, 5000);
+        }
+
+        function simulatePaymentSuccess(paymentMethod) {
+            if (!currentUser) return;
+
+            // Generate activation code
+            const activationCode = generateActivationCode();
+
+            // Activate user account
+            currentUser.isActive = true;
+            currentUser.status = 'active';
+            currentUser.activationCode = activationCode;
+
+            // Add transaction record
+            transactions.push({
+                id: transactions.length + 1,
+                userId: currentUser.id,
+                type: 'activation',
+                amount: 10000,
+                paymentMethod: paymentMethod,
+                date: new Date().toISOString(),
+                description: `چالاککردنی ئەکاونت بە پارەدان - ${currentUser.fullName}`
+            });
+
+            hideActivationNotification();
+            updateUserDashboard();
+            showNotification('✅ پارەدان سەرکەوتوو بوو!',
+                `ئەکاونتەکەت چالاک کرا\n\nکۆدی چالاککردن: ${activationCode}\n\nزۆر سوپاس!`);
+        }
+
+        // Activation Code Management
+        function generateActivationCode() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            let result = '';
+            for (let i = 0; i < 6; i++) {
+                result += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return result;
+        }
+
+        function generateInitialActivationCodes() {
+            for (let i = 0; i < 50; i++) {
+                activationCodes.push({
+                    id: i + 1,
+                    code: generateActivationCode(),
+                    used: false,
+                    usedBy: null,
+                    usedDate: null,
+                    createdDate: new Date().toISOString()
+                });
+            }
+        }
+
+        function generateActivationCodes() {
+            const newCodes = [];
+            for (let i = 0; i < 50; i++) {
+                newCodes.push({
+                    id: activationCodes.length + i + 1,
+                    code: generateActivationCode(),
+                    used: false,
+                    usedBy: null,
+                    usedDate: null,
+                    createdDate: new Date().toISOString()
+                });
+            }
+            activationCodes.push(...newCodes);
+
+            showNotification('✅ سەرکەوتوو بوو!', '٥٠ کۆدی چالاککردنی نوێ دروست کرا');
+            loadActivationCodes();
+        }
+
+        // Super Admin Functions
+        function updateSuperAdminStats() {
+            document.getElementById('totalUsers').textContent = users.length;
+            document.getElementById('activeUsers').textContent = users.filter(u => u.isActive).length;
+            document.getElementById('totalCodes').textContent = activationCodes.length;
+            document.getElementById('usedCodes').textContent = activationCodes.filter(c => c.used).length;
+        }
+
+        function loadUsersManagement() {
+            const container = document.getElementById('usersList');
+            container.innerHTML = '';
+
+            users.forEach(user => {
+                if (user.isSuperAdmin) return; // Don't show super admin in list
+
+                const item = document.createElement('div');
+                item.className = 'user-item';
+
+                const now = new Date();
+                const trialEnd = new Date(user.trialEndDate);
+                let statusClass = 'expired';
+                let statusText = 'بەسەرچووە';
+
+                if (user.isActive) {
+                    statusClass = 'active';
+                    statusText = 'چالاک';
+                } else if (now < trialEnd) {
+                    statusClass = 'trial';
+                    statusText = 'تاقیکردنەوە';
+                }
+
+                item.innerHTML = `
+                    <div>
+                        <div style="font-weight: bold;">${user.fullName}</div>
+                        <div style="font-size: 12px; color: #666;">@${user.username}</div>
+                        <div style="font-size: 12px; color: #666;">${user.serviceType}</div>
+                    </div>
+                    <div>
+                        <div class="status ${statusClass}">${statusText}</div>
+                        <div style="margin-top: 10px;">
+                            ${!user.isActive ?
+                                `<button class="btn btn-small" onclick="activateUser(${user.id})">چالاککردن</button>` :
+                                `<button class="btn btn-small btn-secondary" onclick="deactivateUser(${user.id})">ناچالاککردن</button>`
+                            }
+                            <button class="btn btn-small btn-danger" onclick="deleteUser(${user.id})">سڕینەوە</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        function activateUser(userId) {
+            const user = users.find(u => u.id === userId);
+            if (user) {
+                user.isActive = true;
+                user.status = 'active';
+                showNotification('✅ سەرکەوتوو بوو!', `بەکارهێنەر ${user.fullName} چالاک کرا`);
+                loadUsersManagement();
+                updateSuperAdminStats();
+            }
+        }
+
+        function deactivateUser(userId) {
+            const user = users.find(u => u.id === userId);
+            if (user) {
+                user.isActive = false;
+                user.status = 'expired';
+                showNotification('✅ سەرکەوتوو بوو!', `بەکارهێنەر ${user.fullName} ناچالاک کرا`);
+                loadUsersManagement();
+                updateSuperAdminStats();
+            }
+        }
+
+        function deleteUser(userId) {
+            if (confirm('دڵنیایت کە دەتەوێت ئەم بەکارهێنەرە بسڕیتەوە؟')) {
+                const userIndex = users.findIndex(u => u.id === userId);
+                if (userIndex > -1) {
+                    const user = users[userIndex];
+                    users.splice(userIndex, 1);
+
+                    // Also delete user's posts
+                    posts = posts.filter(p => p.userId !== userId);
+
+                    showNotification('✅ سەرکەوتوو بوو!', `بەکارهێنەر ${user.fullName} سڕایەوە`);
+                    loadUsersManagement();
+                    updateSuperAdminStats();
+                }
+            }
+        }
+
+        function loadPostsManagement() {
+            const container = document.getElementById('allPostsManagement');
+            container.innerHTML = '';
+
+            // Update stats
+            document.getElementById('totalPosts').textContent = posts.length;
+
+            const today = new Date().toDateString();
+            const todayPosts = posts.filter(p => new Date(p.createdAt).toDateString() === today);
+            document.getElementById('todayPosts').textContent = todayPosts.length;
+
+            // Sort posts by date (newest first)
+            const sortedPosts = [...posts].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+            sortedPosts.forEach(post => {
+                const user = users.find(u => u.id === post.userId);
+                const item = document.createElement('div');
+                item.className = 'post-item';
+                item.innerHTML = `
+                    <h4>${post.title}</h4>
+                    <p><strong>جۆری خزمەتگوزاری:</strong> ${getServiceName(post.serviceType)}</p>
+                    <p><strong>وەسف:</strong> ${post.description}</p>
+                    ${post.price ? `<p><strong>💰 نرخ:</strong> ${post.price} دینار</p>` : ''}
+                    <p><strong>پەیوەندی:</strong> ${post.contact}</p>
+                    ${post.email ? `<p><strong>📧 ئیمەیڵ:</strong> ${post.email}</p>` : ''}
+                    <div class="post-meta">
+                        <span>بڵاوکراوەتەوە لەلایەن: ${user ? user.fullName : 'نەناسراو'}</span>
+                        <button class="btn btn-small btn-danger" onclick="deletePost(${post.id})">سڕینەوە</button>
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        function deleteAllPosts() {
+            if (confirm('دڵنیایت کە دەتەوێت هەموو پۆستەکان بسڕیتەوە؟')) {
+                posts = [];
+                showNotification('✅ سەرکەوتوو بوو!', 'هەموو پۆستەکان سڕانەوە');
+                loadPostsManagement();
+                loadAllServicePosts();
+            }
+        }
+
+        function deletePost(postId) {
+            if (confirm('دڵنیایت کە دەتەوێت ئەم پۆستە بسڕیتەوە؟')) {
+                const postIndex = posts.findIndex(p => p.id === postId);
+                if (postIndex > -1) {
+                    posts.splice(postIndex, 1);
+                    showNotification('✅ سەرکەوتوو بوو!', 'پۆست سڕایەوە');
+                    loadPostsManagement();
+                    loadAllServicePosts();
+                    if (currentService) {
+                        loadServicePosts(currentService);
+                    }
+                }
+            }
+        }
+
+        // Post Functions
+        function publishPost(event) {
+            event.preventDefault();
+
+            if (!currentUser) {
+                alert('❌ پێویستە سەرەتا چیتە ژوورەوە!');
+                return;
+            }
+
+            const now = new Date();
+            const trialEnd = new Date(currentUser.trialEndDate);
+
+            if (!currentUser.isActive && now >= trialEnd && !currentUser.isSuperAdmin) {
+                alert('❌ ماوەی تاقیکردنەوەکەت بەسەرچووە! پێویستە ئەکاونتەکەت چالاک بکەیت.');
+                return;
+            }
+
+            // Check if user can post to this service
+            if (!currentUser.isSuperAdmin && currentUser.serviceType !== 'tourist' && currentUser.serviceType !== currentService) {
+                alert('❌ تەنها دەتوانیت لە بەشی خۆت پۆست بکەیت!');
+                return;
+            }
+
+            const title = document.getElementById('postTitle').value.trim();
+            const description = document.getElementById('postDescription').value.trim();
+            const price = document.getElementById('postPrice').value.trim();
+            const capacity = document.getElementById('postCapacity').value.trim();
+            const contact = document.getElementById('postContact').value.trim();
+            const email = document.getElementById('postEmail').value.trim();
+            const requirements = document.getElementById('postRequirements').value.trim();
+
+            const newPost = {
+                id: Date.now(),
+                userId: currentUser.id,
+                serviceType: currentService,
+                title,
+                description,
+                price: price || null,
+                capacity: capacity || null,
+                contact,
+                email,
+                requirements,
+                createdAt: new Date().toISOString(),
+                bookedCount: 0,
+                mediaFiles: mediaFiles[currentService] || []
+            };
+
+            posts.unshift(newPost); // Add to beginning for newest first
+
+            // Clear form
+            document.getElementById('postForm').reset();
+            document.getElementById('serviceMediaPreview').innerHTML = '';
+            mediaFiles[currentService] = [];
+
+            showNotification('✅ سەرکەوتوو بوو!', 'پۆستەکەت بڵاو کرایەوە');
+
+            // Reload posts
+            loadServicePosts(currentService);
+            loadAllServicePosts();
+        }
+
+        function loadServicePosts(serviceType) {
+            const container = document.getElementById('servicePosts');
+            container.innerHTML = '';
+
+            const servicePosts = posts.filter(p => p.serviceType === serviceType)
+                                    .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+            servicePosts.forEach(post => {
+                const user = users.find(u => u.id === post.userId);
+                const isFullyBooked = post.capacity && post.bookedCount >= post.capacity;
+
+                const item = document.createElement('div');
+                item.className = 'post-item';
+                item.innerHTML = `
+                    <h4>${post.title}</h4>
+                    <p>${post.description}</p>
+                    ${post.price ? `<p><strong>💰 نرخ:</strong> ${post.price} دینار</p>` : ''}
+                    ${post.capacity ? `<p><strong>👥 ظرفیت:</strong> ${post.bookedCount}/${post.capacity}</p>` : ''}
+                    ${post.requirements ? `<p><strong>📋 پێویستی:</strong> ${post.requirements}</p>` : ''}
+                    <p><strong>📱 پەیوەندی:</strong> ${post.contact}</p>
+                    ${post.email ? `<p><strong>📧 ئیمەیڵ:</strong> ${post.email}</p>` : ''}
+                    <div class="post-meta">
+                        <span>بڵاوکراوەتەوە لەلایەن: ${user ? user.fullName : 'نەناسراو'}</span>
+                        <div>
+                            ${isFullyBooked ?
+                                '<button class="btn btn-small btn-disabled">جێگە نەماوە</button>' :
+                                `<button class="btn btn-small btn-book" onclick="bookService(${post.id})">حجزکردن</button>`
+                            }
+                            ${currentUser && (currentUser.id === post.userId || currentUser.isSuperAdmin) ?
+                                `<button class="btn btn-small btn-danger" onclick="deletePost(${post.id})">سڕینەوە</button>` : ''
+                            }
+                        </div>
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+
+            if (servicePosts.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #666; padding: 40px;">هیچ پۆستێک نەدۆزرایەوە</p>';
+            }
+        }
+
+        function loadAllServicePosts() {
+            const container = document.getElementById('allServicesPosts');
+            container.innerHTML = '';
+
+            // Sort all posts by date (newest first)
+            const allPosts = [...posts].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+            allPosts.forEach(post => {
+                const user = users.find(u => u.id === post.userId);
+                const isFullyBooked = post.capacity && post.bookedCount >= post.capacity;
+
+                const item = document.createElement('div');
+                item.className = 'post-item';
+                item.innerHTML = `
+                    <h4>${post.title}</h4>
+                    <p><strong>جۆری خزمەتگوزاری:</strong> ${getServiceName(post.serviceType)}</p>
+                    <p>${post.description}</p>
+                    ${post.price ? `<p><strong>💰 نرخ:</strong> ${post.price} دینار</p>` : ''}
+                    ${post.capacity ? `<p><strong>👥 ظرفیت:</strong> ${post.bookedCount}/${post.capacity}</p>` : ''}
+                    ${post.requirements ? `<p><strong>📋 پێویستی:</strong> ${post.requirements}</p>` : ''}
+                    <p><strong>📱 پەیوەندی:</strong> ${post.contact}</p>
+                    ${post.email ? `<p><strong>📧 ئیمەیڵ:</strong> ${post.email}</p>` : ''}
+                    <div class="post-meta">
+                        <span>بڵاوکراوەتەوە لەلایەن: ${user ? user.fullName : 'نەناسراو'}</span>
+                        <div>
+                            ${isFullyBooked ?
+                                '<button class="btn btn-small btn-disabled">جێگە نەماوە</button>' :
+                                `<button class="btn btn-small" onclick="showServiceScreen('${post.serviceType}')">بینین</button>`
+                            }
+                        </div>
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+
+            if (allPosts.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #666; padding: 40px;">هیچ پۆستێک نەدۆزرایەوە</p>';
+            }
+        }
+
+        function getServiceName(serviceType) {
+            const names = {
+                'hotels': '🏨 هوتێل و نیشتەجێبوون',
+                'restaurants': '🍽️ چێشتخانە و خواردن',
+                'transport': '🚗 گواستنەوە',
+                'tours': '🗺️ گەشتیاری',
+                'entertainment': '🎭 کاتی خۆش',
+                'shopping': '🛍️ بازاڕ و کڕین',
+                'services': '🔧 خزمەتگوزاریەکان',
+                'medical': '⚕️ پزیشکی',
+                'currency_exchange': '💱 گۆڕینەوەی دراو',
+                'clinic_hospital': '🏥 نۆڕێنگە و نەخۆشخانە'
+            };
+            return names[serviceType] || serviceType;
+        }
+
+        // Booking Functions
+        function bookService(postId) {
+            if (!currentUser) {
+                alert('❌ پێویستە سەرەتا چیتە ژوورەوە!');
+                return;
+            }
+
+            const post = posts.find(p => p.id === postId);
+            if (!post) return;
+
+            if (post.capacity && post.bookedCount >= post.capacity) {
+                alert('❌ جێگە نەماوە!');
+                return;
+            }
+
+            currentBookingPost = post;
+            document.getElementById('bookingDetails').innerHTML = `
+                <strong>${post.title}</strong><br>
+                نرخ: ${post.price || 'نەخشاندراو'} دینار<br>
+                پەیوەندی: ${post.contact}
+            `;
+
+            document.getElementById('bookingModal').classList.remove('hidden');
+        }
+
+        function selectPaymentMethod(method) {
+            // Remove previous selection
+            document.querySelectorAll('.payment-method').forEach(el => {
+                el.classList.remove('selected');
+            });
+
+            // Add selection to clicked method
+            event.target.closest('.payment-method').classList.add('selected');
+            selectedPaymentMethod = method;
+
+            // Enable confirm button
+            document.getElementById('confirmBookingBtn').disabled = false;
+        }
+
+        function processBooking() {
+            if (!selectedPaymentMethod || !currentBookingPost) return;
+
+            // Simulate payment process
+            showNotification('💳 پارەدان', 'تکایە چاوەڕێ بە...');
+
+            setTimeout(() => {
+                // Update booking count
+                currentBookingPost.bookedCount = (currentBookingPost.bookedCount || 0) + 1;
+
+                hideBookingModal();
+                showNotification('✅ حجزکردن سەرکەوتوو بوو!',
+                    `حجزکردنەکەت بۆ "${currentBookingPost.title}" تەواو بوو.\n\nپەیوەندی بکە: ${currentBookingPost.contact}`);
+
+                // Reload posts to update booking count
+                if (currentService) {
+                    loadServicePosts(currentService);
+                }
+                loadAllServicePosts();
+
+                // Reset booking variables
+                currentBookingPost = null;
+                selectedPaymentMethod = null;
+            }, 2000);
+        }
+
+        function hideBookingModal() {
+            document.getElementById('bookingModal').classList.add('hidden');
+            selectedPaymentMethod = null;
+            currentBookingPost = null;
+
+            // Reset payment method selection
+            document.querySelectorAll('.payment-method').forEach(el => {
+                el.classList.remove('selected');
+            });
+            document.getElementById('confirmBookingBtn').disabled = true;
+        }
+
+        // Media Functions
+        function previewProfileImage(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('profileImagePreview').innerHTML =
+                        `<img src="${e.target.result}" class="profile-image" alt="Profile">`;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function previewMedia(event, previewId) {
+            const files = event.target.files;
+            const previewContainer = document.getElementById(previewId);
+            previewContainer.innerHTML = '';
+
+            if (!mediaFiles[currentService]) {
+                mediaFiles[currentService] = [];
+            }
+
+            mediaFiles[currentService] = Array.from(files);
+
+            Array.from(files).forEach((file, index) => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const mediaItem = document.createElement('div');
+                    mediaItem.className = 'media-item';
+
+                    if (file.type.startsWith('image/')) {
+                        mediaItem.innerHTML = `
+                            <img src="${e.target.result}" alt="Preview">
+                            <button class="remove-media" onclick="removeMedia(${index})">×</button>
+                        `;
+                    } else if (file.type.startsWith('video/')) {
+                        mediaItem.innerHTML = `
+                            <video src="${e.target.result}" controls></video>
+                            <button class="remove-media" onclick="removeMedia(${index})">×</button>
+                        `;
+                    }
+
+                    previewContainer.appendChild(mediaItem);
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function removeMedia(index) {
+            if (mediaFiles[currentService]) {
+                mediaFiles[currentService].splice(index, 1);
+                // Re-trigger preview with remaining files
+                const fileInput = document.getElementById('serviceMediaUpload');
+                const dt = new DataTransfer();
+                mediaFiles[currentService].forEach(file => dt.items.add(file));
+                fileInput.files = dt.files;
+                previewMedia({target: fileInput}, 'serviceMediaPreview');
+            }
+        }
+
+        // Menu Functions
+        function toggleMenu() {
+            const menuModal = document.getElementById('menuModal');
+            if (menuModal.classList.contains('hidden')) {
+                menuModal.classList.remove('hidden');
+            } else {
+                hideMenu();
+            }
+        }
+
+        function hideMenu() {
+            document.getElementById('menuModal').classList.add('hidden');
+        }
+
+        function toggleAppearanceSubmenu() {
+            const submenu = document.getElementById('appearanceSubmenu');
+            const arrow = document.getElementById('appearanceArrow');
+
+            if (submenu.classList.contains('hidden')) {
+                submenu.classList.remove('hidden');
+                arrow.textContent = '▼';
+            } else {
+                submenu.classList.add('hidden');
+                arrow.textContent = '▶';
+            }
+        }
+
+        // Theme Functions
+        let currentTheme = localStorage.getItem('theme') || 'light';
+
+        function setTheme(theme) {
+            currentTheme = theme;
+            localStorage.setItem('theme', theme);
+
+            // Remove all theme classes
+            document.body.classList.remove('dark-theme');
+
+            // Hide all check marks
+            document.getElementById('lightCheck').classList.add('hidden');
+            document.getElementById('darkCheck').classList.add('hidden');
+            document.getElementById('systemCheck').classList.add('hidden');
+
+            if (theme === 'dark') {
+                document.body.classList.add('dark-theme');
+                document.getElementById('darkCheck').classList.remove('hidden');
+                showTimeNotification('🎨 ڕووکار گۆڕدرا - ڕووکاری تاریک چالاک کرا');
+            } else if (theme === 'system') {
+                // Follow system preference
+                if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    document.body.classList.add('dark-theme');
+                }
+                document.getElementById('systemCheck').classList.remove('hidden');
+                showTimeNotification('🎨 ڕووکار گۆڕدرا - شوێنکەوتنی سیستەم چالاک کرا');
+            } else {
+                // Light theme (default)
+                document.getElementById('lightCheck').classList.remove('hidden');
+                showTimeNotification('🎨 ڕووکار گۆڕدرا - ڕووکاری ڕووناک چالاک کرا');
+            }
+        }
+
+        function getThemeName(theme) {
+            const names = {
+                'light': 'ڕووناک',
+                'dark': 'تاریک',
+                'system': 'شوێنکەوتنی سیستەم'
+            };
+            return names[theme] || theme;
+        }
+
+        function initializeTheme() {
+            setTheme(currentTheme);
+        }
+
+        // Profile Functions
+        function loadProfile() {
+            if (!currentUser) return;
+
+            const container = document.getElementById('profileInfo');
+            container.innerHTML = `
+                <div class="profile-info-item">
+                    <div class="profile-info-label">ناوی تەواو</div>
+                    <div class="profile-info-value">${currentUser.fullName}</div>
+                </div>
+                <div class="profile-info-item">
+                    <div class="profile-info-label">ناوی بەکارهێنەر</div>
+                    <div class="profile-info-value">@${currentUser.username}</div>
+                </div>
+                <div class="profile-info-item">
+                    <div class="profile-info-label">ئیمەیڵ</div>
+                    <div class="profile-info-value">${currentUser.email}</div>
+                </div>
+                <div class="profile-info-item">
+                    <div class="profile-info-label">ژمارەی مۆبایل</div>
+                    <div class="profile-info-value">${currentUser.phone}</div>
+                </div>
+                <div class="profile-info-item">
+                    <div class="profile-info-label">جۆری خزمەتگوزاری</div>
+                    <div class="profile-info-value">${getServiceName(currentUser.serviceType)}</div>
+                </div>
+                <div class="profile-info-item">
+                    <div class="profile-info-label">بارودۆخ</div>
+                    <div class="profile-info-value">${currentUser.isActive ? '✅ چالاک' : '❌ ناچالاک'}</div>
+                </div>
+                <div class="profile-info-item">
+                    <div class="profile-info-label">بەرواری تۆمارکردن</div>
+                    <div class="profile-info-value">${new Date(currentUser.registrationDate).toLocaleDateString('ku')}</div>
+                </div>
+            `;
+        }
+
+        function editProfile() {
+            showNotification('🚧 بەزووترین', 'ئەم تایبەتمەندییە بەزووترین زیاد دەکرێت');
+        }
+
+        // Statistics Functions
+        function loadStatistics() {
+            // Calculate gender statistics
+            const maleCount = users.filter(user => user.gender === 'male').length;
+            const femaleCount = users.filter(user => user.gender === 'female').length;
+
+            document.getElementById('maleUsers').textContent = maleCount;
+            document.getElementById('femaleUsers').textContent = femaleCount;
+
+            // Calculate age statistics
+            const age18to25 = users.filter(user => user.age >= 18 && user.age <= 25).length;
+            const age26to36 = users.filter(user => user.age >= 26 && user.age <= 36).length;
+            const age37to50 = users.filter(user => user.age >= 37 && user.age <= 50).length;
+            const age51plus = users.filter(user => user.age >= 51).length;
+
+            document.getElementById('age18to25').textContent = age18to25;
+            document.getElementById('age26to36').textContent = age26to36;
+            document.getElementById('age37to50').textContent = age37to50;
+            document.getElementById('age51plus').textContent = age51plus;
+
+            // Calculate user type statistics
+            const hotelUsers = users.filter(user => user.serviceType === 'hotels').length;
+            const restaurantUsers = users.filter(user => user.serviceType === 'restaurants').length;
+            const transportUsers = users.filter(user => user.serviceType === 'transport').length;
+            const touristUsers = users.filter(user => user.serviceType === 'tourist').length;
+
+            document.getElementById('hotelUsers').textContent = hotelUsers;
+            document.getElementById('restaurantUsers').textContent = restaurantUsers;
+            document.getElementById('transportUsers').textContent = transportUsers;
+            document.getElementById('touristUsers').textContent = touristUsers;
+
+            // Create simple text-based charts
+            createTextChart('genderChart', [
+                { label: 'نێر', value: maleCount, color: '#4CAF50' },
+                { label: 'مێ', value: femaleCount, color: '#FF9800' }
+            ]);
+
+            createTextChart('ageChart', [
+                { label: '18-25', value: age18to25, color: '#2196F3' },
+                { label: '26-36', value: age26to36, color: '#4CAF50' },
+                { label: '37-50', value: age37to50, color: '#FF9800' },
+                { label: '51+', value: age51plus, color: '#F44336' }
+            ]);
+
+            createTextChart('userTypeChart', [
+                { label: 'هوتێل', value: hotelUsers, color: '#9C27B0' },
+                { label: 'چێشتخانە', value: restaurantUsers, color: '#FF5722' },
+                { label: 'گواستنەوە', value: transportUsers, color: '#607D8B' },
+                { label: 'گەشتیار', value: touristUsers, color: '#795548' }
+            ]);
+        }
+
+        function createTextChart(containerId, data) {
+            const container = document.getElementById(containerId);
+            const total = data.reduce((sum, item) => sum + item.value, 0);
+
+            if (total === 0) {
+                container.innerHTML = '<div style="color: #999;">هیچ داتایەک نییە</div>';
+                return;
+            }
+
+            let chartHTML = '<div style="padding: 20px;">';
+
+            data.forEach(item => {
+                const percentage = ((item.value / total) * 100).toFixed(1);
+                const barWidth = Math.max(percentage, 5); // Minimum 5% width for visibility
+
+                chartHTML += `
+                    <div style="margin-bottom: 15px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <span style="font-weight: bold;">${item.label}</span>
+                            <span>${item.value} (${percentage}%)</span>
+                        </div>
+                        <div style="background: #eee; border-radius: 10px; height: 20px; overflow: hidden;">
+                            <div style="background: ${item.color}; height: 100%; width: ${barWidth}%; border-radius: 10px; transition: width 0.5s ease;"></div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            chartHTML += '</div>';
+            container.innerHTML = chartHTML;
+        }
+
+        // Revenue Functions
+        function loadRevenue() {
+            // Calculate total revenue
+            const totalRevenue = transactions.reduce((sum, transaction) => sum + transaction.amount, 0);
+
+            // Calculate revenue by type
+            const registrationRevenue = transactions
+                .filter(t => t.type === 'registration')
+                .reduce((sum, t) => sum + t.amount, 0);
+
+            const activationRevenue = transactions
+                .filter(t => t.type === 'activation')
+                .reduce((sum, t) => sum + t.amount, 0);
+
+            // Calculate monthly revenue (current month)
+            const currentMonth = new Date().getMonth();
+            const currentYear = new Date().getFullYear();
+            const monthlyRevenue = transactions
+                .filter(t => {
+                    const transactionDate = new Date(t.date);
+                    return transactionDate.getMonth() === currentMonth &&
+                           transactionDate.getFullYear() === currentYear;
+                })
+                .reduce((sum, t) => sum + t.amount, 0);
+
+            // Calculate revenue by payment method
+            const fibRevenue = transactions
+                .filter(t => t.paymentMethod === 'fib')
+                .reduce((sum, t) => sum + t.amount, 0);
+
+            const superqiRevenue = transactions
+                .filter(t => t.paymentMethod === 'superqi')
+                .reduce((sum, t) => sum + t.amount, 0);
+
+            const asiacellRevenue = transactions
+                .filter(t => t.paymentMethod === 'asiacell')
+                .reduce((sum, t) => sum + t.amount, 0);
+
+            const korekRevenue = transactions
+                .filter(t => t.paymentMethod === 'korek')
+                .reduce((sum, t) => sum + t.amount, 0);
+
+            // Update UI
+            document.getElementById('totalRevenue').textContent = totalRevenue.toLocaleString();
+            document.getElementById('registrationRevenue').textContent = registrationRevenue.toLocaleString();
+            document.getElementById('activationRevenue').textContent = activationRevenue.toLocaleString();
+            document.getElementById('monthlyRevenue').textContent = monthlyRevenue.toLocaleString();
+
+            document.getElementById('fibRevenue').textContent = fibRevenue.toLocaleString();
+            document.getElementById('superqiRevenue').textContent = superqiRevenue.toLocaleString();
+            document.getElementById('asiacellRevenue').textContent = asiacellRevenue.toLocaleString();
+            document.getElementById('korekRevenue').textContent = korekRevenue.toLocaleString();
+
+            // Load recent transactions
+            loadRecentTransactions();
+        }
+
+        function loadRecentTransactions() {
+            const container = document.getElementById('recentTransactions');
+            const recentTransactions = transactions
+                .sort((a, b) => new Date(b.date) - new Date(a.date))
+                .slice(0, 10); // Show last 10 transactions
+
+            if (recentTransactions.length === 0) {
+                container.innerHTML = '<div style="text-align: center; padding: 20px; color: #999;">هیچ مامەڵەیەک نییە</div>';
+                return;
+            }
+
+            let html = '';
+            recentTransactions.forEach(transaction => {
+                const date = new Date(transaction.date).toLocaleDateString('ku');
+                const typeIcon = transaction.type === 'registration' ? '📝' : '✅';
+                const paymentMethodName = getPaymentMethodName(transaction.paymentMethod);
+
+                html += `
+                    <div class="user-item">
+                        <div>
+                            <div style="font-weight: bold; margin-bottom: 5px;">
+                                ${typeIcon} ${transaction.description}
+                            </div>
+                            <div style="font-size: 12px; color: #666;">
+                                ${date} - ${paymentMethodName}
+                            </div>
+                        </div>
+                        <div style="font-weight: bold; color: #4CAF50;">
+                            ${transaction.amount.toLocaleString()} دینار
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function getPaymentMethodName(method) {
+            const methods = {
+                'fib': 'FIB Bank',
+                'superqi': 'SuperQi',
+                'asiacell': 'ئاسیاسێڵ',
+                'korek': 'کۆڕەک تیلیکۆم'
+            };
+            return methods[method] || method;
+        }
+
+        // Calculator Functions
+        function appendToCalculator(value) {
+            const display = document.getElementById('calculatorDisplay');
+            if (display.value === '0' && value !== '.') {
+                display.value = value;
+            } else {
+                display.value += value;
+            }
+        }
+
+        function clearCalculator() {
+            document.getElementById('calculatorDisplay').value = '0';
+        }
+
+        function deleteLast() {
+            const display = document.getElementById('calculatorDisplay');
+            if (display.value.length > 1) {
+                display.value = display.value.slice(0, -1);
+            } else {
+                display.value = '0';
+            }
+        }
+
+        function calculateResult() {
+            const display = document.getElementById('calculatorDisplay');
+            try {
+                // Replace × with * for calculation
+                const expression = display.value.replace(/×/g, '*');
+                const result = eval(expression);
+                display.value = result.toString();
+            } catch (error) {
+                display.value = 'Error';
+                setTimeout(() => {
+                    display.value = '0';
+                }, 1500);
+            }
+        }
+
+        // Password visibility toggle function
+        function togglePasswordVisibility(inputId) {
+            const input = document.getElementById(inputId);
+            const button = input.nextElementSibling;
+
+            if (input.type === 'password') {
+                input.type = 'text';
+                button.textContent = '🙈';
+            } else {
+                input.type = 'password';
+                button.textContent = '👁️';
+            }
+        }
+
+        // Exit confirmation functions
+        function showExitConfirmation() {
+            hideMenu();
+            document.getElementById('exitConfirmationModal').classList.remove('hidden');
+        }
+
+        function hideExitConfirmation() {
+            document.getElementById('exitConfirmationModal').classList.add('hidden');
+        }
+
+        function confirmExit() {
+            window.close();
+        }
+
+        // Super Admin posting function
+        function publishSuperAdminPost(event) {
+            event.preventDefault();
+
+            if (!currentUser || !currentUser.isSuperAdmin) {
+                showNotification('هەڵە', 'تەنها سوپەر ئەدمین دەتوانێت پۆست بکات');
+                return;
+            }
+
+            const title = document.getElementById('superAdminPostTitle').value.trim();
+            const message = document.getElementById('superAdminPostMessage').value.trim();
+            const type = document.getElementById('superAdminPostType').value;
+
+            if (!title || !message || !type) {
+                showNotification('هەڵە', 'تکایە هەموو خانەکان پڕ بکەرەوە');
+                return;
+            }
+
+            // Create super admin post
+            const newPost = {
+                id: Date.now(),
+                userId: currentUser.id,
+                serviceType: 'announcement',
+                title: `${getTypeIcon(type)} ${title}`,
+                description: message,
+                price: null,
+                capacity: null,
+                contact: '009647701509411',
+                email: 'superadmin@tourism.krd',
+                requirements: 'پەیامی سوپەر ئەدمین',
+                createdAt: new Date().toISOString(),
+                bookedCount: 0,
+                mediaFiles: [],
+                isAdminPost: true,
+                postType: type
+            };
+
+            posts.unshift(newPost); // Add to beginning of posts array
+
+            // Show notification to all users (simulate)
+            showNotification('📢 پەیامی سوپەر ئەدمین', `${title}\n\n${message}`);
+
+            // Clear form
+            document.getElementById('superAdminPostForm').reset();
+            document.getElementById('superAdminMediaPreview').innerHTML = '';
+
+            // Show success message
+            setTimeout(() => {
+                showNotification('✅ سەرکەوتوو بوو!', 'پەیامەکەت بۆ هەموو بەکارهێنەران نێردرا');
+            }, 2000);
+
+            // Reload posts
+            loadAllServicePosts();
+        }
+
+        function getTypeIcon(type) {
+            const icons = {
+                'announcement': '🔊',
+                'update': '🔄',
+                'warning': '⚠️',
+                'info': 'ℹ️',
+                'promotion': '🎉'
+            };
+            return icons[type] || '📢';
+        }
+
+        // GPS and Map Functions
+        function openGPS() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function(position) {
+                    const lat = position.coords.latitude;
+                    const lng = position.coords.longitude;
+
+                    // Try to open different map applications
+                    const mapUrls = [
+                        `https://maps.google.com/maps?q=${lat},${lng}`,
+                        `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`,
+                        `geo:${lat},${lng}`,
+                        `maps://maps.google.com/maps?q=${lat},${lng}`
+                    ];
+
+                    // Try to open the first available map app
+                    window.open(mapUrls[0], '_blank');
+                }, function(error) {
+                    // If geolocation fails, open general map
+                    window.open('https://maps.google.com', '_blank');
+                });
+            } else {
+                // If geolocation not supported, open general map
+                window.open('https://maps.google.com', '_blank');
+            }
+        }
+
+        // Notification Functions
+        function showNotification(title, message) {
+            document.getElementById('notificationTitle').textContent = title;
+            document.getElementById('notificationMessage').textContent = message;
+            document.getElementById('notificationModal').classList.remove('hidden');
+        }
+
+        function hideNotification() {
+            document.getElementById('notificationModal').classList.add('hidden');
+        }
+
+        function showTimeNotification(message) {
+            const notification = document.getElementById('timeNotification');
+            if (!notification) {
+                const newNotification = document.createElement('div');
+                newNotification.id = 'timeNotification';
+                newNotification.className = 'time-notification';
+                newNotification.textContent = message;
+                document.body.appendChild(newNotification);
+
+                setTimeout(() => {
+                    newNotification.remove();
+                }, 5000);
+            }
+        }
+
+        function showActivationNotification() {
+            document.getElementById('activationNotification').classList.remove('hidden');
+        }
+
+        function hideActivationNotification() {
+            document.getElementById('activationNotification').classList.add('hidden');
+            document.getElementById('activationCode').value = '';
+        }
+
+        // Terms and Conditions Functions
+        function acceptTerms() {
+            const checkbox = document.getElementById('termsAccepted');
+            if (checkbox.checked) {
+                document.getElementById('termsNotification').classList.add('hidden');
+                document.getElementById('welcomeScreen').classList.remove('hidden');
+                localStorage.setItem('termsAccepted', 'true');
+            }
+        }
+
+        function rejectTerms() {
+            if (confirm('ئەگەر مەرجەکان قبوڵ نەکەیت، ناتوانیت بەرنامەکە بەکاربهێنیت. دڵنیایت؟')) {
+                window.close();
+            }
+        }
+
+        // Initialize terms checkbox event listener
+        document.addEventListener('DOMContentLoaded', function() {
+            const checkbox = document.getElementById('termsAccepted');
+            const acceptBtn = document.getElementById('acceptTermsBtn');
+
+            checkbox.addEventListener('change', function() {
+                acceptBtn.disabled = !this.checked;
+            });
+
+            // Check if terms were already accepted
+            if (localStorage.getItem('termsAccepted') === 'true') {
+                document.getElementById('termsNotification').classList.add('hidden');
+                document.getElementById('welcomeScreen').classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
+
